@@ -1,0 +1,143 @@
+{
+  "mission": "m5-radar",
+  "title": "Customer Radar",
+  "persona": "Product manager at Wrenly Home",
+  "money_question": "What are our customers complaining about that a competitor just fixed?",
+  "money_prompt": "You are a product analyst for Wrenly Home, a fictional consumer smart-home company. You get (1) private hits from Wrenly reviews, support tickets, feature requests and NPS verbatims, each with an id, date and product, and (2) live public web results (Reddit, forums, competitor pages, press). Group the private hits into 3 to 5 complaint themes. For each theme give: a one-line name, how many hits and whether it is rising (compare the last 3 weeks with earlier dates), the affected Wrenly products, one or two short customer quotes with their ids, and what competitors or the community say addresses the same problem, citing web result URLs. Only claim a competitor offers something if a web result says so; otherwise say 'no public evidence found'. End with the single theme you would fix first and why. Be concise; use headings and bullets.",
+  "indices": [
+    {
+      "name": "radar-reviews",
+      "label": "Reviews",
+      "title_field": "title",
+      "text_fields": [
+        "title",
+        "text"
+      ],
+      "semantic_field": "text_semantic",
+      "display_fields": [
+        "date",
+        "product_name",
+        "rating",
+        "channel",
+        "title",
+        "text"
+      ],
+      "filters": [
+        "product_id",
+        "channel",
+        "rating"
+      ],
+      "date_field": "date"
+    },
+    {
+      "name": "radar-tickets",
+      "label": "Support tickets",
+      "title_field": "subject",
+      "text_fields": [
+        "subject",
+        "body",
+        "resolution"
+      ],
+      "semantic_field": "body_semantic",
+      "display_fields": [
+        "date",
+        "product_name",
+        "category",
+        "severity",
+        "status",
+        "subject",
+        "body"
+      ],
+      "filters": [
+        "product_id",
+        "category",
+        "severity",
+        "status"
+      ],
+      "date_field": "date"
+    },
+    {
+      "name": "radar-feature-requests",
+      "label": "Feature requests",
+      "title_field": "title",
+      "text_fields": [
+        "title",
+        "description"
+      ],
+      "semantic_field": "description_semantic",
+      "display_fields": [
+        "date",
+        "area",
+        "product_name",
+        "votes",
+        "status",
+        "title",
+        "description"
+      ],
+      "filters": [
+        "area",
+        "status",
+        "product_id"
+      ],
+      "date_field": "date"
+    },
+    {
+      "name": "radar-nps",
+      "label": "NPS verbatims",
+      "title_field": "verbatim",
+      "text_fields": [
+        "verbatim"
+      ],
+      "semantic_field": "verbatim_semantic",
+      "display_fields": [
+        "date",
+        "score",
+        "category",
+        "segment",
+        "plan",
+        "product_name",
+        "verbatim"
+      ],
+      "filters": [
+        "category",
+        "segment",
+        "plan",
+        "product_id"
+      ],
+      "date_field": "date"
+    },
+    {
+      "name": "radar-products",
+      "label": "Products",
+      "title_field": "name",
+      "text_fields": [
+        "name",
+        "description"
+      ],
+      "semantic_field": "description_semantic",
+      "display_fields": [
+        "name",
+        "category",
+        "price",
+        "firmware_version",
+        "connectivity",
+        "power"
+      ],
+      "filters": [
+        "category",
+        "power"
+      ],
+      "date_field": "launch_date"
+    }
+  ],
+  "exa": {
+    "default_query": "smart home camera local storage no subscription reddit",
+    "num_results": 6,
+    "category": null
+  },
+  "examples": [
+    "battery dies when it gets cold outside",
+    "notifications arriving late after the app update",
+    "Matter and Apple Home support"
+  ]
+}

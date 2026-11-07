@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>How today works</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  .tl{position:absolute;left:72px;right:72px;top:236px;z-index:2;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .tl::before{content:'';position:absolute;left:0;right:0;top:15px;height:1px;background:var(--ink);transform-origin:left;animation:grow 1.2s cubic-bezier(.6,0,.2,1) .3s both}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+  .node{position:relative;display:flex;flex-direction:column;gap:10px}
+  .node .mk{width:31px;height:31px;border:1px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;font:600 14px var(--mono);color:var(--ink)}
+  .node h3{font:600 22px/1.2 var(--sans);letter-spacing:-.4px;margin-top:6px}
+  .node p{font-size:17px;line-height:1.45;color:var(--char)}
+  .node.hot .mk{background:var(--blue);border-color:var(--blue);color:#fff}
+  .node.hot h3{color:var(--blue)}
+  .node.end .mk{background:var(--pink);border-color:var(--pink);color:#fff}
+  .pills{display:flex;gap:6px;margin-top:2px}
+  .pills .pill{font-size:12px}
+  .strip{position:absolute;left:72px;right:72px;top:560px;font-size:20px;line-height:1.4;color:var(--char);z-index:2;border-top:1px solid var(--ink);padding-top:14px}
+  .strip b{color:var(--ink)}
+</style>
+</head>
+<body data-foot="The workshop · How today works">
+<div class="z">
+  <div class="eyebrow in1">The workshop · <b>How today works</b></div>
+  <h1 class="in2">Five steps. <span class="b">One working app.</span></h1>
+</div>
+<div class="tl">
+  <div class="node in2"><span class="mk">1</span><h3>Meet your agent</h3><p>Say hello to Claude. Check that Claude, Elastic and Exa are all talking.</p></div>
+  <div class="node in3"><span class="mk">2</span><h3>Two engines, one question</h3><p>Ask Elastic and Exa the same question. See what each one knows.</p></div>
+  <div class="node in4"><span class="mk">3</span><h3>Pick your mission</h3><p>Choose one of five. Claude interviews you and writes the plan.</p></div>
+  <div class="node hot in5"><span class="mk">4</span><h3>Build</h3><p>Three checkpoints, then stretch goals if you have time.</p><div class="pills"><span class="pill b">C1</span><span class="pill b">C2</span><span class="pill b">C3</span></div></div>
+  <div class="node end in6"><span class="mk">5</span><h3>Show it off</h3><p>A 60-second live demo of your money question.</p></div>
+</div>
+<p class="strip in6"><b>Most of your time goes to step 4.</b> Every step is a lab challenge with a <b>Check</b> button.</p>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>The shape of the session. Each step is a challenge in the lab with a Check button.</p>
+<ul>
+<li><b>1. Meet your agent:</b> open the Claude tab, say hello, confirm Claude can reach Elastic and Exa.</li>
+<li><b>2. Two engines, one question:</b> ask both engines the same thing and see the difference.</li>
+<li><b>3. Pick your mission:</b> five missions; Claude interviews you and writes PLAN.md.</li>
+<li><b>4. Build:</b> the bulk of the time. Three checkpoints, C1 to C3, then stretch goals.</li>
+<li><b>5. Show it off:</b> the 60-second demo-off.</li>
+</ul>
+<p>Adjust the time callout to your event length (90 to 180 minutes total).</p>
+</aside>
+</body>
+</html>

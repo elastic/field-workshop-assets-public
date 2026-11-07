@@ -1,0 +1,49 @@
+{
+  "mappings": {
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "product_id": {
+        "type": "keyword"
+      },
+      "product_name": {
+        "type": "keyword"
+      },
+      "rating": {
+        "type": "integer"
+      },
+      "date": {
+        "type": "date"
+      },
+      "title": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 256
+          }
+        }
+      },
+      "text": {
+        "type": "text",
+        "copy_to": "text_semantic"
+      },
+      "text_semantic": {
+        "type": "semantic_text"
+      },
+      "channel": {
+        "type": "keyword"
+      },
+      "reviewer_handle": {
+        "type": "keyword"
+      },
+      "verified_purchase": {
+        "type": "boolean"
+      },
+      "helpful_votes": {
+        "type": "integer"
+      }
+    }
+  }
+}

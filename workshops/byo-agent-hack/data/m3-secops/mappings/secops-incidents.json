@@ -1,0 +1,71 @@
+{
+  "mappings": {
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "title": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 256
+          }
+        }
+      },
+      "category": {
+        "type": "keyword"
+      },
+      "severity": {
+        "type": "keyword"
+      },
+      "status": {
+        "type": "keyword"
+      },
+      "opened_at": {
+        "type": "date"
+      },
+      "closed_at": {
+        "type": "date"
+      },
+      "affected_host_ids": {
+        "type": "keyword"
+      },
+      "affected_hosts": {
+        "type": "keyword"
+      },
+      "affected_products": {
+        "type": "keyword"
+      },
+      "cve_ids": {
+        "type": "keyword"
+      },
+      "detection_source": {
+        "type": "keyword"
+      },
+      "assigned_team": {
+        "type": "keyword"
+      },
+      "related_runbook_ids": {
+        "type": "keyword"
+      },
+      "related_incident_ids": {
+        "type": "keyword"
+      },
+      "description": {
+        "type": "text",
+        "copy_to": "description_semantic"
+      },
+      "description_semantic": {
+        "type": "semantic_text"
+      },
+      "resolution": {
+        "type": "text",
+        "copy_to": "resolution_semantic"
+      },
+      "resolution_semantic": {
+        "type": "semantic_text"
+      }
+    }
+  }
+}

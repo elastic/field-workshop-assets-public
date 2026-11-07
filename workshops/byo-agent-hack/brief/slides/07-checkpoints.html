@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkpoints</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  .cards{top:200px;grid-template-columns:repeat(3,1fr);gap:26px}
+  .cards .card{padding:22px 22px 20px;min-height:272px}
+  .cards .card .tag{display:flex;align-items:center;gap:8px}
+  .cards .card .tag .pill{font-size:12px}
+  .cards .card .say{margin-top:auto;font:400 14.5px/1.45 var(--mono);color:var(--char);border-top:1px dashed var(--line);padding-top:10px}
+  .cards .card .say b{display:block;font:600 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-bottom:3px}
+  .card.c3{border-color:var(--ink);box-shadow:6px 6px 0 var(--pink)}
+  .st{position:absolute;left:72px;right:72px;top:520px;z-index:2;border-top:1px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+  .st .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .st .chip{font-size:16px;padding:7px 12px;text-transform:none;letter-spacing:0;font-family:var(--sans)}
+</style>
+</head>
+<body data-foot="The workshop · Checkpoints">
+<div class="z">
+  <div class="eyebrow in1">The workshop · <b>Build</b></div>
+  <h1 class="in2">Three checkpoints. <span class="b">Each one is a working app.</span></h1>
+</div>
+<div class="cards">
+  <div class="card pv in3"><span class="tag"><span class="pill b">C1</span>Private</span><h3>Private search works</h3><p>Type a question, see matching results from your Elastic data.</p><div class="say"><b>Say to Claude</b>"Build checkpoint C1 from PLAN.md. Show me in the browser."</div></div>
+  <div class="card pb in4"><span class="tag"><span class="pill t">C2</span>Public meets private</span><h3>Both engines, side by side</h3><p>Web results from Exa next to your Elastic results, each with its source.</p><div class="say"><b>Say to Claude</b>"Now C2: add what the web is saying. Label where each result came from."</div></div>
+  <div class="card c3 in5"><span class="tag"><span class="pill p">C3</span>The money question</span><h3>Answered on one screen</h3><p>The home screen answers your money question end to end, citing both engines.</p><div class="say"><b>Say to Claude</b>"Now C3: make the home screen answer our money question."</div></div>
+</div>
+<div class="st in6">
+  <span class="tag"><i>Stretch · pick any, once C3 works</i></span>
+  <div class="chips"><span class="chip pv">Hybrid search</span><span class="chip pb">Web → memory: cache Exa results in Elastic</span><span class="chip">Facets and filters</span><span class="chip cl">AI summary</span><span class="chip">What changed since last time</span></div>
+</div>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>The build is three checkpoints. Each one leaves you with something that works, so if time runs out you still have a demo.</p>
+<ul>
+<li><b>C1, private search:</b> type a question, get results from your Elastic data.</li>
+<li><b>C2, public meets private:</b> add Exa web results next to (or merged with) the Elastic results, every result labeled with its source.</li>
+<li><b>C3, the money question:</b> one screen answers it end to end.</li>
+</ul>
+<p>The quoted lines are literally what you can say to Claude. Stretch goals once C3 works: hybrid search (meaning plus keywords), web to memory (save Exa results into Elastic so the app remembers), facets, an AI summary using the cheap model in .env, and "what changed since last time".</p>
+</aside>
+</body>
+</html>

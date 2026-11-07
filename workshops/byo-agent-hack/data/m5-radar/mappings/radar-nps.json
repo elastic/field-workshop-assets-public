@@ -1,0 +1,40 @@
+{
+  "mappings": {
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "product_id": {
+        "type": "keyword"
+      },
+      "product_name": {
+        "type": "keyword"
+      },
+      "date": {
+        "type": "date"
+      },
+      "score": {
+        "type": "integer"
+      },
+      "category": {
+        "type": "keyword"
+      },
+      "segment": {
+        "type": "keyword"
+      },
+      "plan": {
+        "type": "keyword"
+      },
+      "survey": {
+        "type": "keyword"
+      },
+      "verbatim": {
+        "type": "text",
+        "copy_to": "verbatim_semantic"
+      },
+      "verbatim_semantic": {
+        "type": "semantic_text"
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>House rules</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  .cards{top:206px;grid-template-columns:repeat(3,1fr);gap:26px}
+  .cards .card{padding:26px 26px 24px;min-height:330px;gap:12px}
+  .cards .card h3{font-size:27px;line-height:1.18;letter-spacing:-.6px}
+  .cards .card p{font-size:18px}
+  .cards .card .ico{width:34px;height:34px}
+  .card.warn{border-top:3px solid var(--orange)}
+</style>
+</head>
+<body data-foot="The workshop · House rules">
+<div class="z">
+  <div class="eyebrow in1">The workshop · <b>House rules</b></div>
+  <h1 class="in2">Three rules. <span class="b">Then go build.</span></h1>
+</div>
+<div class="cards">
+  <div class="card in3">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2.5" y="10" width="9" height="8" stroke="#0B64DD"/><path d="M4.5 10V7.5a2.5 2.5 0 0 1 5 0V10" stroke="#0B64DD"/><circle cx="17.5" cy="13" r="4.5" stroke="#02BCB7"/><path d="M13 13h9" stroke="#02BCB7"/></svg>
+    <span class="tag">01 · <i>Data</i></span>
+    <h3>Private data is fictional. The public world is real.</h3>
+    <p>The companies, clients and hosts in Elastic are made up. The news, tickers, software and places on the web are real.</p>
+  </div>
+  <div class="card warn in4">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#FF7E62" stroke-width="2"><circle cx="8" cy="12" r="4.5"/><path d="M12.5 12H22M18 12v3.5M21 12v2.5"/><path d="M3 3l18 18" stroke="#1D1E24"/></svg>
+    <span class="tag">02 · <i>Safety</i></span>
+    <h3>Never paste secrets.</h3>
+    <p>No passwords, personal API keys or real customer data in Claude or your app. The lab's keys are already set up for you.</p>
+  </div>
+  <div class="card hot in5">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#0B64DD" stroke-width="2"><path d="M3 4h11l7 8-7 8H3z"/><circle cx="8" cy="12" r="1.6" fill="#0B64DD"/></svg>
+    <span class="tag">03 · <i>Trust</i></span>
+    <h3>Label where every fact came from.</h3>
+    <p>Every result says Elastic or Exa, with a link or a record id. If a fact has no source, don't show it.</p>
+  </div>
+</div>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>Three rules, quickly.</p>
+<p><b>Fictional private data, real public world.</b> Wayfinder Supply Co., the wealth clients, the hosts and tickets: all generated. What Exa returns is the real web, so real company names and real news will show up next to fictional records. That's by design.</p>
+<p><b>Never paste secrets.</b> No personal passwords, API keys or real customer data. Everything the lab needs is already configured.</p>
+<p><b>Label every fact.</b> This is what makes the app trustworthy: each result says whether it came from Elastic or Exa, with a link or document id. It's also what you'll point at in the demo.</p>
+</aside>
+</body>
+</html>

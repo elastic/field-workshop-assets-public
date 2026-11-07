@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bring Your Own Agent</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  h1{font-size:54px;line-height:1.04;letter-spacing:-2px;margin-top:92px;max-width:560px}
+  .sub{font-size:20px;max-width:500px;margin-top:24px}
+  .prov{margin-top:30px;display:flex;align-items:center;gap:12px;font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--char)}
+  .prov i{width:10px;height:10px;background:var(--teal);border:1px solid var(--teal-d);animation:pulse 1.8s ease-in-out 2s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  #hero{left:600px;top:0;width:680px;height:720px}
+</style>
+</head>
+<body data-foot="Bring Your Own Agent · Brief">
+<div class="l">
+  <div class="eyebrow in1">Mini-hackathon · <b>Brief</b></div>
+  <h1 class="in2">Bring Your Own Agent. <span class="b">Build with Claude, Elastic and Exa.</span></h1>
+  <p class="sub in3">Claude builds the app. Elastic searches what only your organization knows. Exa searches the live web. Your app joins the two.</p>
+  <div class="prov in4"><i></i>Your lab is setting up, about 5 min. Read at your own pace.</div>
+</div>
+<svg id="hero" class="iso" viewBox="0 0 680 720"></svg>
+<script src="style/eweb.js"></script>
+<script>
+(function(){
+  EW.dots({x: 620, y: 40, w: 660, h: 640, seed: 4, blobs: 6, thr: .5});
+  const sc = EW.iso(document.getElementById('hero'), {ox: 300, oy: 300, s: .8});
+  sc.rect({x: -30, y: -30, w: 330, d: 330, z: 0, delay: .1});
+  // your app: the slab both engines sit on
+  sc.box({x: 0, y: 0, w: 270, d: 270, h: 34, c: 'white', delay: .15, drop: 120, order: -1000});
+  // Elastic (private, blue) and Exa (public, teal) on the app
+  sc.box({x: 20, y: 160, w: 90, d: 90, h: 90, z: 34, c: 'blue', delay: .5, drop: 80, order: 1});
+  sc.box({x: 160, y: 20, w: 90, d: 90, h: 90, z: 34, c: 'teal', delay: .65, drop: 80, order: 2});
+  // Claude (pink) hovering over it, building
+  sc.box({x: 85, y: 85, w: 80, d: 80, h: 80, z: 230, c: 'pink', delay: 1.0, drop: 80, float: 7, floatSpeed: 1.1, order: 3000});
+  sc.label({at: [165, 85, 270], side: 'r', len: 60, title: 'Claude', sub: 'Builds the app', delay: 1.3});
+  sc.label({at: [250, 20, 80], side: 'r', len: 50, title: 'Exa', sub: 'Public web, live', delay: 1.45});
+  sc.label({at: [270, 120, 17], side: 'r', len: 140, title: 'Your app', sub: 'The join', delay: 1.6});
+  sc.label({at: [20, 250, 80], side: 'l', len: 30, title: 'Elastic', sub: 'Private data', delay: 1.75});
+  sc.run();
+})();
+</script>
+<aside class="notes">
+<p><b>Welcome.</b> Today you bring your own agent and build a real app in about two hours. No programming language required.</p>
+<p>Three pieces: <b>Claude</b> (pink) is the builder. It writes, runs and fixes the code. <b>Elastic</b> (blue) is the private search engine: what only your organization knows. <b>Exa</b> (teal) is the public search engine: the live web. The app you build is the slab they sit on: it joins the two.</p>
+<p>The lab is setting up in the background, about five minutes. Let people read at their own pace while it finishes.</p>
+</aside>
+</body>
+</html>

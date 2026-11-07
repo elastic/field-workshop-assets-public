@@ -1,0 +1,51 @@
+{
+  "mappings": {
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "title": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 256
+          }
+        }
+      },
+      "brand": {
+        "type": "keyword"
+      },
+      "description": {
+        "type": "text",
+        "copy_to": "description_semantic"
+      },
+      "description_semantic": {
+        "type": "semantic_text"
+      },
+      "category": {
+        "type": "keyword"
+      },
+      "subcategory": {
+        "type": "keyword"
+      },
+      "price": {
+        "type": "scaled_float",
+        "scaling_factor": 100
+      },
+      "tags": {
+        "type": "keyword"
+      },
+      "image_url": {
+        "type": "keyword",
+        "index": false
+      },
+      "average_rating": {
+        "type": "float"
+      },
+      "review_count": {
+        "type": "integer"
+      }
+    }
+  }
+}

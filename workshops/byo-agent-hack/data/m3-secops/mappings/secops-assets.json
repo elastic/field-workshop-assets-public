@@ -1,0 +1,64 @@
+{
+  "mappings": {
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "hostname": {
+        "type": "keyword"
+      },
+      "fqdn": {
+        "type": "keyword"
+      },
+      "environment": {
+        "type": "keyword"
+      },
+      "role": {
+        "type": "keyword"
+      },
+      "os": {
+        "type": "keyword"
+      },
+      "os_version": {
+        "type": "keyword"
+      },
+      "owner_team": {
+        "type": "keyword"
+      },
+      "internet_facing": {
+        "type": "boolean"
+      },
+      "location": {
+        "type": "keyword"
+      },
+      "site": {
+        "type": "keyword"
+      },
+      "criticality": {
+        "type": "keyword"
+      },
+      "business_service": {
+        "type": "keyword"
+      },
+      "ip_address": {
+        "type": "ip"
+      },
+      "public_ip": {
+        "type": "ip"
+      },
+      "notes": {
+        "type": "text",
+        "copy_to": "notes_semantic"
+      },
+      "notes_semantic": {
+        "type": "semantic_text"
+      },
+      "last_patched": {
+        "type": "date"
+      },
+      "last_seen": {
+        "type": "date"
+      }
+    }
+  }
+}

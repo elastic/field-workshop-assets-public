@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bring Your Own Agent · Brief</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{--blue:#0B64DD;--ink:#1D1E24;--char:#343741;--grey:#69707D;--grey-l:#98A2B3;--line:#D3DAE6;--bg:#F5F7FA;--pink:#F04E98;
+    --sans:'Inter',-apple-system,system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--barh:52px;--notesw:0px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:var(--bg);font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  body.notes-on{--notesw:360px}
+  #stage{position:absolute;left:0;top:0;right:var(--notesw);bottom:var(--barh);display:flex;align-items:center;justify-content:center}
+  #frame-wrap{width:1280px;height:720px;transform-origin:center center;background:#fff;box-shadow:0 1px 0 var(--line),0 12px 40px rgba(29,30,36,.08);flex:none}
+  #frame{width:1280px;height:720px;border:0;display:block;background:#fff}
+  /* bar */
+  #bar{position:absolute;left:0;right:0;bottom:0;height:var(--barh);background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 18px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+  #bar button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);padding:7px 12px;cursor:pointer}
+  #bar button:hover{border-color:var(--ink)}
+  #bar button.nav{font-size:14px;padding:5px 12px}
+  #bar button:disabled{opacity:.35;cursor:default}
+  #count{min-width:64px;text-align:center;color:var(--ink)}
+  #sec{color:var(--grey)}
+  #progress{position:absolute;left:0;right:0;top:-1px;height:3px;background:transparent}
+  #progress i{display:block;height:3px;background:var(--blue);width:0;transition:width .3s}
+  .sp{flex:1}
+  /* notes */
+  #notes{position:absolute;top:0;right:0;bottom:var(--barh);width:360px;background:#fff;border-left:1px solid var(--line);padding:22px 22px 28px;overflow:auto;display:none}
+  body.notes-on #notes{display:block}
+  #notes .h{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin-bottom:12px;display:flex;justify-content:space-between}
+  #notes-body{font-size:15px;line-height:1.55;color:var(--char)}
+  #notes-body p{margin-bottom:10px}
+  #notes-body ul{margin:0 0 10px 18px}
+  #notes-body b{color:var(--ink)}
+</style>
+</head>
+<body class="notes-off">
+<div id="stage"><div id="frame-wrap"><iframe id="frame" title="Slide"></iframe></div></div>
+<aside id="notes"><div class="h"><span>Speaker notes</span><span id="notes-n"></span></div><div id="notes-body"></div></aside>
+<div id="bar">
+  <div id="progress"><i></i></div>
+  <span id="sec">Bring Your Own Agent · Brief</span>
+  <span class="sp"></span>
+  <button id="notes-btn" title="Speaker notes (N)">Notes</button>
+  <button class="nav" id="prev" title="Previous (←)">←</button>
+  <span id="count"></span>
+  <button class="nav" id="next" title="Next (→ or space)">→</button>
+</div>
+<script>
+(function(){
+  const DECK = ['01-cover.html','02-agent.html','03-engines.html','04-join.html','05-today.html','06-missions.html','07-checkpoints.html','08-driving.html','09-rules.html','10-demo.html'];
+  const $ = id => document.getElementById(id);
+  const frame = $('frame'), wrap = $('frame-wrap');
+  let i = 0;
+  function fit(){
+    const st = $('stage').getBoundingClientRect();
+    wrap.style.transform = `scale(${Math.max(.2, Math.min((st.width - 32) / 1280, (st.height - 32) / 720))})`;
+  }
+  function show(n){
+    i = Math.max(0, Math.min(DECK.length - 1, n));
+    frame.src = 'slides/' + DECK[i];
+    $('count').textContent = `${i + 1} / ${DECK.length}`;
+    $('notes-n').textContent = `${i + 1} / ${DECK.length}`;
+    $('prev').disabled = i === 0; $('next').disabled = i === DECK.length - 1;
+    $('progress').firstElementChild.style.width = ((i + 1) / DECK.length * 100) + '%';
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  frame.addEventListener('load', () => {
+    let html = '<p><i>No notes for this slide.</i></p>';
+    try { const a = frame.contentDocument.querySelector('aside.notes'); if (a) html = a.innerHTML; } catch (e) {}
+    $('notes-body').innerHTML = html;
+    try { frame.contentDocument.addEventListener('keydown', onKey); } catch (e) {}
+  });
+  function toggleNotes(){ document.body.classList.toggle('notes-on'); fit(); }
+  function onKey(e){
+    const k = e.key;
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown'){ e.preventDefault(); show(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp'){ e.preventDefault(); show(i - 1); }
+    else if (k === 'Home') show(0); else if (k === 'End') show(DECK.length - 1);
+    else if (k === 'n' || k === 'N') toggleNotes();
+  }
+  document.addEventListener('keydown', onKey);
+  $('prev').onclick = () => show(i - 1);
+  $('next').onclick = () => show(i + 1);
+  $('notes-btn').onclick = toggleNotes;
+  addEventListener('resize', fit);
+  fit(); show(Math.max(0, parseInt(location.hash.slice(1), 10) - 1 || 0));
+})();
+</script>
+</body>
+</html>

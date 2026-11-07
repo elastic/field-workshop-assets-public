@@ -1,0 +1,55 @@
+{
+  "mappings": {
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "account_id": {
+        "type": "keyword"
+      },
+      "account": {
+        "type": "keyword"
+      },
+      "opened_date": {
+        "type": "date"
+      },
+      "updated_date": {
+        "type": "date"
+      },
+      "resolved_date": {
+        "type": "date"
+      },
+      "priority": {
+        "type": "keyword"
+      },
+      "status": {
+        "type": "keyword"
+      },
+      "component": {
+        "type": "keyword"
+      },
+      "product_version": {
+        "type": "version"
+      },
+      "reported_by_role": {
+        "type": "keyword"
+      },
+      "title": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 256
+          }
+        }
+      },
+      "body": {
+        "type": "text",
+        "copy_to": "body_semantic"
+      },
+      "body_semantic": {
+        "type": "semantic_text"
+      }
+    }
+  }
+}

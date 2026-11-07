@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Five missions</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  h1{font-size:44px}
+  .ms{position:absolute;left:72px;right:72px;top:178px;z-index:2;display:flex;flex-direction:column;gap:10px}
+  .m{display:grid;grid-template-columns:54px 330px 1fr;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);padding:12px 20px 12px 0}
+  .m .n{font:600 30px var(--mono);color:var(--blue);text-align:right;letter-spacing:-1px}
+  .m h3{font:600 21px/1.2 var(--sans);letter-spacing:-.4px;color:var(--ink)}
+  .m .r{display:block;font:500 12.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--grey);margin-top:4px}
+  .m p{font-size:18px;line-height:1.4;color:var(--char);border-left:1px dashed var(--line);padding-left:18px}
+  .m:hover{border-color:var(--ink);box-shadow:6px 6px 0 var(--blue)}
+  .foot{position:absolute;left:72px;right:72px;top:604px;font-size:18px;color:var(--char);z-index:2}
+  .foot b{color:var(--ink)}
+</style>
+</head>
+<body data-foot="The workshop · Missions">
+<div class="z">
+  <div class="eyebrow in1">The workshop · <b>Pick a mission</b></div>
+  <h1 class="in2">Five missions. <span class="b">Each one has a money question.</span></h1>
+</div>
+<div class="ms">
+  <div class="m in2"><span class="n">1</span><div><h3>Trail-Ready Promo Desk</h3><span class="r">Outdoor retail merchandiser</span></div><p>Heat wave and trails reopening: what do we promote in Denver this week?</p></div>
+  <div class="m in3"><span class="n">2</span><div><h3>Client Morning Brief</h3><span class="r">Wealth advisor</span></div><p>Which of my clients are exposed to today's news, and what do I say to each?</p></div>
+  <div class="m in4"><span class="n">3</span><div><h3>Are We Exposed?</h3><span class="r">Security engineer</span></div><p>A new advisory dropped: which hosts are affected, have we seen it before, what's the runbook?</p></div>
+  <div class="m in5"><span class="n">4</span><div><h3>Pre-Call Brief</h3><span class="r">Account executive</span></div><p>What changed publicly since our last call, and how does it connect to what they told us?</p></div>
+  <div class="m in6"><span class="n">5</span><div><h3>Customer Radar</h3><span class="r">Smart-home product manager</span></div><p>What are our customers complaining about that a competitor just fixed?</p></div>
+</div>
+<p class="foot in6"><b>Pick the one closest to your job, or the most fun.</b> Each comes with its own private data already loaded in Elastic.</p>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>Five missions, each a real job with a real question that needs both engines.</p>
+<ul>
+<li><b>1 Trail-Ready Promo Desk:</b> outdoor retailer. Private: catalog, reviews, inventory. Public: weather, trail news.</li>
+<li><b>2 Client Morning Brief:</b> wealth advisor. Private: client portfolios and notes. Public: market news.</li>
+<li><b>3 Are We Exposed?</b> security engineer. Private: host inventory, past incidents, runbooks. Public: new advisories.</li>
+<li><b>4 Pre-Call Brief:</b> account executive. Private: CRM notes and call history. Public: the account's news and launches.</li>
+<li><b>5 Customer Radar:</b> smart-home PM. Private: support tickets and reviews. Public: competitor launches and forums.</li>
+</ul>
+<p>Tell people to pick the one closest to their day job, or the one that sounds most fun. There's no wrong pick.</p>
+</aside>
+</body>
+</html>

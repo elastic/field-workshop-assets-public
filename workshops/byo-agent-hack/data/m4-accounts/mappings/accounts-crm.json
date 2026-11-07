@@ -1,0 +1,83 @@
+{
+  "mappings": {
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "company": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 256
+          }
+        }
+      },
+      "ticker": {
+        "type": "keyword"
+      },
+      "exchange": {
+        "type": "keyword"
+      },
+      "industry": {
+        "type": "keyword"
+      },
+      "hq_country": {
+        "type": "keyword"
+      },
+      "region": {
+        "type": "keyword"
+      },
+      "website": {
+        "type": "keyword"
+      },
+      "segment": {
+        "type": "keyword"
+      },
+      "account_owner": {
+        "type": "keyword"
+      },
+      "stage": {
+        "type": "keyword"
+      },
+      "arr": {
+        "type": "scaled_float",
+        "scaling_factor": 100
+      },
+      "products": {
+        "type": "keyword"
+      },
+      "health": {
+        "type": "keyword"
+      },
+      "renewal_date": {
+        "type": "date"
+      },
+      "customer_since": {
+        "type": "date"
+      },
+      "last_contact_date": {
+        "type": "date"
+      },
+      "champion_role": {
+        "type": "keyword"
+      },
+      "competitors": {
+        "type": "keyword"
+      },
+      "open_ticket_count": {
+        "type": "integer"
+      },
+      "open_p1_count": {
+        "type": "integer"
+      },
+      "summary": {
+        "type": "text",
+        "copy_to": "summary_semantic"
+      },
+      "summary_semantic": {
+        "type": "semantic_text"
+      }
+    }
+  }
+}

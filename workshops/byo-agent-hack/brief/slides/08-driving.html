@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Driving Claude well</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  .cards{top:192px;grid-template-columns:repeat(3,1fr);gap:20px}
+  .cards .card{min-height:192px;padding:18px 22px}
+  .cards .card h3{font-size:22px}
+  .cards .card h3 code{font:600 20px var(--mono);color:var(--blue);letter-spacing:-.5px}
+
+
+</style>
+</head>
+<body data-foot="The workshop · Driving Claude">
+<div class="z">
+  <div class="eyebrow in1">The workshop · <b>Driving Claude well</b></div>
+  <h1 class="in2">Small steps. <span class="b">Judge what you see.</span></h1>
+</div>
+<div class="cards">
+  <div class="card in2"><span class="tag">01 · <i>Scope</i></span><h3>Small steps</h3><p>One checkpoint at a time. Ask for the smallest version that works, then improve it.</p></div>
+  <div class="card in3"><span class="tag">02 · <i>Check</i></span><h3>"Show me in the browser"</h3><p>Ask Claude to run it and open it. Judge the screen, not the code.</p></div>
+  <div class="card in4"><span class="tag">03 · <i>Fix</i></span><h3>Say what you see</h3><p>When it breaks, describe it: "the page is blank", "no web results". Paste any error.</p></div>
+  <div class="card cl in4"><span class="tag">04 · <i>In Claude</i></span><h3><code>/hint</code></h3><p>One nudge toward your next checkpoint. No code written for you.</p></div>
+  <div class="card hot in5"><span class="tag">05 · <i>In the Terminal</i></span><h3><code>reference &lt;n&gt;</code></h3><p>Starts a working example app for mission n. Peek at it, then keep building yours.</p></div>
+  <div class="card hot in6"><span class="tag">06 · <i>In the Terminal</i></span><h3><code>budget</code></h3><p>Your model budget is $25. A full build is about $8 to $15. Check it now and then.</p></div>
+</div>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>How to get the most out of Claude in a couple of hours.</p>
+<ul>
+<li><b>Small steps:</b> one checkpoint at a time. Big asks produce big, broken apps.</li>
+<li><b>"Show me in the browser":</b> make Claude run the app and open it so you judge the result, not the code.</li>
+<li><b>Say what you see:</b> when something breaks, describe the symptom in plain English and paste the error. Claude is good at fixing what it can see.</li>
+</ul>
+<p>Three helpers: <b>/hint</b> in Claude gives one nudge with no code. <b>reference &lt;n&gt;</b> in the Terminal starts a working reference app for your mission, a safety net if you're stuck. <b>budget</b> shows your model spend: $25 total, a full build usually costs $8 to $15. Past $20, finish the current checkpoint and polish.</p>
+</aside>
+</body>
+</html>

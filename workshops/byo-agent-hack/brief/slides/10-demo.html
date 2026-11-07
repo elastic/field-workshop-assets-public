@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Demo-off</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  .clock{position:absolute;right:72px;top:56px;z-index:2;text-align:right}
+  .clock .stat{font-size:96px}
+  .clock .tag{display:block;margin-top:4px;color:var(--grey)}
+  .bar{position:absolute;left:72px;right:72px;top:212px;z-index:2;display:grid;grid-template-columns:10fr 30fr 20fr;gap:0;border:1px solid var(--ink)}
+  .seg{height:16px;transform-origin:left;animation:grow .7s cubic-bezier(.6,0,.2,1) both}
+  .seg.a{background:var(--ink);animation-delay:.4s}
+  .seg.b{background:var(--blue);animation-delay:.9s}
+  .seg.c{background:linear-gradient(90deg,var(--blue) 0 50%,var(--teal) 50% 100%);animation-delay:1.4s}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+  .ticks{position:absolute;left:72px;right:72px;top:236px;height:16px;z-index:2;font:500 13px var(--mono);color:var(--grey)}
+  .ticks span{position:absolute;transform:translateX(-50%)}
+  .ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+  .beats{position:absolute;left:72px;right:72px;top:290px;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .beat{padding-top:14px;border-top:4px solid var(--ink);display:flex;flex-direction:column;gap:8px}
+  .beat.b{border-top-color:var(--blue)}
+  .beat.c{border-image:linear-gradient(90deg,var(--blue) 0 50%,var(--teal) 50% 100%) 1}
+  .beat .tag{font:500 13px var(--mono);color:var(--grey);letter-spacing:.04em}
+  .beat h3{font:600 26px/1.18 var(--sans);letter-spacing:-.6px;color:var(--ink)}
+  .beat p{font-size:18px;line-height:1.45;color:var(--char)}
+  .beat .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .strip{position:absolute;left:72px;right:72px;top:540px;font-size:20px;line-height:1.4;color:var(--char);z-index:2;border-top:1px solid var(--ink);padding-top:14px}
+  .strip b{color:var(--ink)}
+</style>
+</head>
+<body data-foot="The workshop · Demo-off">
+<div class="z">
+  <div class="eyebrow in1">The finish · <b>Demo-off</b></div>
+  <h1 class="in2">Show it off. <span class="b">One minute, live.</span></h1>
+</div>
+<div class="clock in3"><div class="stat">60s</div><span class="tag">Per team</span></div>
+<div class="bar in3"><div class="seg a"></div><div class="seg b"></div><div class="seg c"></div></div>
+<div class="ticks in3"><span style="left:0">0s</span><span style="left:16.67%">10s</span><span style="left:66.67%">40s</span><span style="left:100%">60s</span></div>
+<div class="beats">
+  <div class="beat in4"><span class="tag">0 to 10s</span><h3>The question</h3><p>Your money question, in one line.</p></div>
+  <div class="beat b in5"><span class="tag">10 to 40s</span><h3>Ask it live</h3><p>Type it into your app and let it answer on screen. No slides, no recordings.</p></div>
+  <div class="beat c in6"><span class="tag">40 to 60s</span><h3>Point at two facts</h3><p>One from your data, one from the web.</p><div class="chips"><span class="chip pv">Elastic</span><span class="chip pb">Exa</span></div></div>
+</div>
+<p class="strip in6"><b>Rehearse it once before time is called.</b> If it breaks live, say what you see, just like you did with Claude.</p>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>How it ends: a demo-off. Every team gets 60 seconds, live.</p>
+<ul>
+<li><b>First 10 seconds:</b> say your money question in one line. "Which of my clients are exposed to today's news?"</li>
+<li><b>Next 30:</b> ask it live in your app and let it answer.</li>
+<li><b>Last 20:</b> point at one fact that came from your private data in Elastic and one that came from the web via Exa. That's the join, and it's what the room is looking for.</li>
+</ul>
+<p>Encourage a single rehearsal. If something breaks on stage, narrate it; it's a hackathon.</p>
+<p>Now: open the Claude tab and say hello.</p>
+</aside>
+</body>
+</html>

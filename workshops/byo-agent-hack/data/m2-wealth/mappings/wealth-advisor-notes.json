@@ -1,0 +1,40 @@
+{
+  "mappings": {
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "client_id": {
+        "type": "keyword"
+      },
+      "client_name": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 256
+          }
+        }
+      },
+      "advisor": {
+        "type": "keyword"
+      },
+      "date": {
+        "type": "date"
+      },
+      "channel": {
+        "type": "keyword"
+      },
+      "symbols_mentioned": {
+        "type": "keyword"
+      },
+      "note": {
+        "type": "text",
+        "copy_to": "note_semantic"
+      },
+      "note_semantic": {
+        "type": "semantic_text"
+      }
+    }
+  }
+}

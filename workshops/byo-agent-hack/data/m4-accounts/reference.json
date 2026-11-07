@@ -1,0 +1,121 @@
+{
+  "mission": "m4-accounts",
+  "title": "Pre-Call Brief",
+  "persona": "Account executive at Brindlewave, a (fictional) data reliability SaaS vendor",
+  "money_question": "I meet Target tomorrow. What changed publicly since our last call, and how does it connect to what they told us?",
+  "money_prompt": "You are a sales strategist writing a one-page pre-call brief for an account executive at Brindlewave, a fictional data reliability SaaS vendor (modules: Pipelines, Flows, Lineage, Quality). You get two sources. PRIVATE: our CRM record, open opportunities, recent call notes and support tickets for the account (fictional interactions; people appear only as roles). PUBLIC: live web results about the real company (news, earnings, exec changes, job posts, launches, strategy). Write: 1) Since our last call (give its date): the 3-5 most relevant public developments, each with its source URL and date. 2) How it connects: for each development, the specific thing they told us (cite call date, project codename, role) that it confirms, changes or threatens. 3) Risks on our side: open P1/P2 tickets, renewal date, health, competitors they are evaluating. 4) Three questions to ask tomorrow and one recommended next step. Rules: never invent public facts; if the web results do not mention something, say so. Never name real people; use roles. Keep it under 400 words.",
+  "indices": [
+    {
+      "name": "accounts-crm",
+      "label": "Accounts",
+      "title_field": "company",
+      "text_fields": [
+        "summary"
+      ],
+      "semantic_field": "summary_semantic",
+      "display_fields": [
+        "company",
+        "ticker",
+        "industry",
+        "stage",
+        "health",
+        "arr",
+        "renewal_date",
+        "champion_role",
+        "last_contact_date"
+      ],
+      "filters": [
+        "industry",
+        "stage",
+        "health",
+        "account_owner"
+      ],
+      "date_field": "last_contact_date"
+    },
+    {
+      "name": "accounts-opportunities",
+      "label": "Opportunities",
+      "title_field": "name",
+      "text_fields": [
+        "next_step",
+        "name"
+      ],
+      "semantic_field": "next_step_semantic",
+      "display_fields": [
+        "account",
+        "name",
+        "type",
+        "stage",
+        "amount",
+        "close_date",
+        "products"
+      ],
+      "filters": [
+        "account",
+        "stage",
+        "type"
+      ],
+      "date_field": "created_date"
+    },
+    {
+      "name": "accounts-call-notes",
+      "label": "Call notes",
+      "title_field": "call_type",
+      "text_fields": [
+        "notes"
+      ],
+      "semantic_field": "notes_semantic",
+      "display_fields": [
+        "account",
+        "date",
+        "call_type",
+        "attendees_roles",
+        "sentiment",
+        "competitors_mentioned"
+      ],
+      "filters": [
+        "account",
+        "call_type",
+        "sentiment",
+        "competitors_mentioned"
+      ],
+      "date_field": "date"
+    },
+    {
+      "name": "accounts-tickets",
+      "label": "Support tickets",
+      "title_field": "title",
+      "text_fields": [
+        "title",
+        "body"
+      ],
+      "semantic_field": "body_semantic",
+      "display_fields": [
+        "account",
+        "opened_date",
+        "priority",
+        "status",
+        "component",
+        "product_version"
+      ],
+      "filters": [
+        "account",
+        "priority",
+        "status",
+        "component"
+      ],
+      "date_field": "opened_date"
+    }
+  ],
+  "exa": {
+    "default_query": "Eli Lilly new manufacturing site announcement",
+    "num_results": 6,
+    "category": "news"
+  },
+  "examples": [
+    "Which accounts have open P1 tickets and a renewal in the next 60 days?",
+    "What has Unilever announced publicly about simplification or productivity programs this year?",
+    "I meet Eli Lilly tomorrow. What changed publicly since our last call, and how does it connect to Project Meridian?"
+  ],
+  "banner": "Fictional interactions with real company names. No real people."
+}

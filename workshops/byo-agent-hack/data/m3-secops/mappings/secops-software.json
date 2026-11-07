@@ -1,0 +1,45 @@
+{
+  "mappings": {
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "host_id": {
+        "type": "keyword"
+      },
+      "hostname": {
+        "type": "keyword"
+      },
+      "vendor": {
+        "type": "keyword"
+      },
+      "product": {
+        "type": "keyword"
+      },
+      "version": {
+        "type": "version"
+      },
+      "version_raw": {
+        "type": "keyword"
+      },
+      "install_path": {
+        "type": "keyword"
+      },
+      "package_source": {
+        "type": "keyword"
+      },
+      "environment": {
+        "type": "keyword"
+      },
+      "owner_team": {
+        "type": "keyword"
+      },
+      "internet_facing": {
+        "type": "boolean"
+      },
+      "detected_at": {
+        "type": "date"
+      }
+    }
+  }
+}

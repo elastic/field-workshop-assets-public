@@ -1,0 +1,130 @@
+{
+  "mission": "m3-secops",
+  "title": "Are We Exposed?",
+  "persona": "Security engineer at Quarrymoor Robotics",
+  "money_question": "A new advisory just dropped. Which of our hosts run affected versions, have we seen anything like it before, and what's our runbook?",
+  "money_prompt": "You are a senior security engineer at Quarrymoor Robotics (warehouse AMR maker). You get (1) live web results about a security advisory (vendor PSIRT, NVD, CISA KEV, exploit write-ups) and (2) private hits from Elastic: installed software (secops-software, with a `version` field), hosts (secops-assets), past incidents (secops-incidents) and runbooks (secops-runbooks). Write a short exposure brief: 1) the advisory in one line (product, affected version range, fixed version, whether it is on CISA KEV or exploited in the wild), citing the web source; 2) EXPOSED HOSTS: a table of hostname, product, installed version, environment, internet_facing, owner_team, last_patched, internet-facing prod first; say how many hosts run the product but are NOT in the affected range; 3) HAVE WE SEEN THIS BEFORE: past incidents on the same product or product family with their id, date, status and what was (or was not) fixed; flag open follow-ups, expired exceptions and risk-accepted items; 4) RUNBOOK: the best matching runbook id and title, and warn if its last_reviewed is more than a year old, it is a draft, or it names old products/teams; 5) NEXT ACTIONS: 3 to 5 concrete steps with owners and an SLA (KEV + internet-facing = 48h). Only state versions and hosts that appear in the private hits. Note that distro packages may be backported (version string unchanged) and must be confirmed. Never invent hostnames, CVE IDs or versions.",
+  "indices": [
+    {
+      "name": "secops-software",
+      "label": "Installed software",
+      "title_field": "product",
+      "text_fields": [
+        "product",
+        "vendor",
+        "hostname",
+        "version_raw"
+      ],
+      "semantic_field": null,
+      "display_fields": [
+        "hostname",
+        "product",
+        "version_raw",
+        "version",
+        "environment",
+        "internet_facing",
+        "owner_team"
+      ],
+      "filters": [
+        "product",
+        "environment",
+        "owner_team",
+        "internet_facing"
+      ],
+      "date_field": "detected_at"
+    },
+    {
+      "name": "secops-assets",
+      "label": "Hosts",
+      "title_field": "hostname",
+      "text_fields": [
+        "notes"
+      ],
+      "semantic_field": "notes_semantic",
+      "display_fields": [
+        "hostname",
+        "role",
+        "os",
+        "os_version",
+        "environment",
+        "internet_facing",
+        "owner_team",
+        "criticality",
+        "last_patched"
+      ],
+      "filters": [
+        "environment",
+        "owner_team",
+        "role",
+        "criticality",
+        "internet_facing"
+      ],
+      "date_field": "last_patched"
+    },
+    {
+      "name": "secops-incidents",
+      "label": "Past incidents",
+      "title_field": "title",
+      "text_fields": [
+        "title",
+        "description",
+        "resolution"
+      ],
+      "semantic_field": "description_semantic",
+      "display_fields": [
+        "id",
+        "title",
+        "severity",
+        "status",
+        "opened_at",
+        "affected_hosts",
+        "affected_products",
+        "cve_ids"
+      ],
+      "filters": [
+        "category",
+        "severity",
+        "status",
+        "affected_products",
+        "assigned_team"
+      ],
+      "date_field": "opened_at"
+    },
+    {
+      "name": "secops-runbooks",
+      "label": "Runbooks",
+      "title_field": "title",
+      "text_fields": [
+        "title",
+        "summary",
+        "steps"
+      ],
+      "semantic_field": "steps_semantic",
+      "display_fields": [
+        "id",
+        "title",
+        "applies_to",
+        "owner_team",
+        "status",
+        "last_reviewed"
+      ],
+      "filters": [
+        "applies_to",
+        "category",
+        "owner_team",
+        "status"
+      ],
+      "date_field": "last_reviewed"
+    }
+  ],
+  "exa": {
+    "default_query": "new critical security advisory actively exploited CISA KEV vendor PSIRT",
+    "num_results": 6,
+    "category": null
+  },
+  "examples": [
+    "Which internet-facing hosts run OpenSSL 3.0.x older than 3.0.14?",
+    "What's the latest Ivanti Connect Secure advisory, and are our VPN gateways affected?",
+    "A new NetScaler ADC advisory just dropped: which hosts are affected, have we had a similar incident, and which runbook do we follow?"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "mappings": {
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "store_id": {
+        "type": "keyword"
+      },
+      "name": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 256
+          }
+        }
+      },
+      "city": {
+        "type": "keyword"
+      },
+      "state": {
+        "type": "keyword"
+      },
+      "region": {
+        "type": "keyword"
+      },
+      "format": {
+        "type": "keyword"
+      },
+      "location": {
+        "type": "geo_point"
+      },
+      "nearby_trails": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 256
+          }
+        }
+      },
+      "trail_notes": {
+        "type": "text",
+        "copy_to": "trail_notes_semantic"
+      },
+      "trail_notes_semantic": {
+        "type": "semantic_text"
+      }
+    }
+  }
+}

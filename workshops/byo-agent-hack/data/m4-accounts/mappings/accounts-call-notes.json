@@ -1,0 +1,43 @@
+{
+  "mappings": {
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "account_id": {
+        "type": "keyword"
+      },
+      "account": {
+        "type": "keyword"
+      },
+      "date": {
+        "type": "date"
+      },
+      "call_type": {
+        "type": "keyword"
+      },
+      "attendees_roles": {
+        "type": "keyword"
+      },
+      "our_attendees": {
+        "type": "keyword"
+      },
+      "sentiment": {
+        "type": "keyword"
+      },
+      "topics": {
+        "type": "keyword"
+      },
+      "competitors_mentioned": {
+        "type": "keyword"
+      },
+      "notes": {
+        "type": "text",
+        "copy_to": "notes_semantic"
+      },
+      "notes_semantic": {
+        "type": "semantic_text"
+      }
+    }
+  }
+}

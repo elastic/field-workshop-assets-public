@@ -1,0 +1,134 @@
+{
+  "mission": "m1-wayfinder",
+  "title": "Trail-Ready Promo Desk",
+  "persona": "Merchandiser at Wayfinder Supply Co.",
+  "money_question": "A heat wave is forecast for Colorado and two trails just reopened. What do we promote in Denver this week, and what do our own reviews warn about?",
+  "money_prompt": "You are a merchandising analyst for Wayfinder Supply Co., a fictional outdoor retailer with stores in Denver, Boulder, Salt Lake City, Seattle, Portland, the Bay Area and Boston. You get (1) private hits from Wayfinder product, review, return, weekly sales and store data, each with an id, date, product and store, and (2) live public web results (weather forecasts, trail news, recalls, trends, competitor launches). Write this week's promo plan for the store in question. Give 3 products to promote, each with: why now (cite the web result URL for the weather or trail news), the sales signal from the data (recent weeks versus earlier, and weeks of supply if it is low), and one short customer quote with its review id. Then give 1 product to avoid or fix first, with the review and return evidence (count the returns by reason_code and quote one return note id). Flag any pick that is close to selling out and say which store has extra stock. Only state public facts that a web result supports; otherwise say 'no public evidence found'. Be concise; use headings and bullets.",
+  "indices": [
+    {
+      "name": "wayfinder-reviews",
+      "label": "Reviews",
+      "title_field": "title",
+      "text_fields": [
+        "title",
+        "text"
+      ],
+      "semantic_field": "text_semantic",
+      "display_fields": [
+        "date",
+        "product_title",
+        "rating",
+        "title",
+        "text"
+      ],
+      "filters": [
+        "product_id",
+        "subcategory",
+        "rating"
+      ],
+      "date_field": "date"
+    },
+    {
+      "name": "wayfinder-returns",
+      "label": "Returns",
+      "title_field": "product_title",
+      "text_fields": [
+        "reason_text"
+      ],
+      "semantic_field": "reason_text_semantic",
+      "display_fields": [
+        "date",
+        "store_city",
+        "product_title",
+        "reason_code",
+        "refund_amount",
+        "reason_text"
+      ],
+      "filters": [
+        "store_city",
+        "reason_code",
+        "product_id"
+      ],
+      "date_field": "date"
+    },
+    {
+      "name": "wayfinder-sales",
+      "label": "Weekly sales",
+      "title_field": "product_title",
+      "text_fields": [
+        "note"
+      ],
+      "semantic_field": "note_semantic",
+      "display_fields": [
+        "date",
+        "store_city",
+        "product_title",
+        "units_sold",
+        "revenue",
+        "on_hand_end",
+        "weeks_of_supply",
+        "note"
+      ],
+      "filters": [
+        "store_city",
+        "product_id",
+        "region"
+      ],
+      "date_field": "date"
+    },
+    {
+      "name": "wayfinder-products",
+      "label": "Products",
+      "title_field": "title",
+      "text_fields": [
+        "title",
+        "description"
+      ],
+      "semantic_field": "description_semantic",
+      "display_fields": [
+        "title",
+        "brand",
+        "subcategory",
+        "price",
+        "average_rating",
+        "review_count"
+      ],
+      "filters": [
+        "category",
+        "subcategory",
+        "brand"
+      ]
+    },
+    {
+      "name": "wayfinder-stores",
+      "label": "Stores",
+      "title_field": "name",
+      "text_fields": [
+        "name",
+        "trail_notes"
+      ],
+      "semantic_field": "trail_notes_semantic",
+      "display_fields": [
+        "name",
+        "city",
+        "state",
+        "nearby_trails",
+        "trail_notes"
+      ],
+      "filters": [
+        "region",
+        "city"
+      ]
+    }
+  ],
+  "exa": {
+    "default_query": "Denver Colorado heat wave forecast trail reopened this week",
+    "num_results": 6,
+    "category": null
+  },
+  "examples": [
+    "hydration reservoir leaked in the heat",
+    "tent door zipper broke",
+    "trail shoes run small"
+  ]
+}

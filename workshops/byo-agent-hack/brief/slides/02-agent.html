@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>You already have an agent</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  .l{max-width:560px}
+  h1{font-size:48px}
+  .sub{max-width:540px}
+  .roles{margin-top:30px;display:flex;flex-direction:column;gap:14px;max-width:540px}
+  .role{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:baseline;border-top:1px solid var(--ink);padding-top:12px;font-size:19px;line-height:1.4;color:var(--char)}
+  .role .who{font-size:14px}
+  .role b{color:var(--ink)}
+  .win{left:690px;top:70px;width:518px}
+  .chat{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px}
+  .msg{font-size:16.5px;line-height:1.45;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:10px 14px;max-width:88%;align-self:flex-end}
+  .msg .tag{display:block;margin-bottom:4px;color:var(--grey)}
+  .steps .step{font-size:14.5px;grid-template-columns:24px 1fr;padding:7px 10px}
+  .step .n{font-weight:600}
+  .step.ok .n{color:var(--blue)}
+  .step.fix{border-color:var(--orange)}
+  .step.fix .n{color:var(--orange)}
+  .who.c{margin-bottom:-2px}
+  .note{position:absolute;left:72px;right:72px;top:600px;font-size:18px;color:var(--char);z-index:2}
+  .note b{color:var(--ink)}
+</style>
+</head>
+<body data-foot="The idea · Your agent">
+<div class="l">
+  <div class="eyebrow in1">The idea · <b>Claude</b></div>
+  <h1 class="in2">You already have an agent. <span class="b">You are the product owner.</span></h1>
+  <p class="sub in3">Claude writes the code, runs it, reads the errors and fixes them. You say what you want in plain English and judge what you see.</p>
+  <div class="roles">
+    <div class="role in4"><span class="who">You</span><span><b>What and why.</b> Who it's for, what the screen shows, what "good" looks like.</span></div>
+    <div class="role in5"><span class="who"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#F04E98" stroke="#1D1E24" stroke-width="1.2" stroke-linejoin="round"/></svg>Claude</span><span><b>How.</b> Code, commands, searches, fixes. In the Code tab of Claude Desktop.</span></div>
+  </div>
+</div>
+<div class="win cl in3">
+  <div class="bar"><i></i><i></i><i></i><span>Claude · Code tab</span></div>
+  <div class="chat">
+    <div class="msg in4"><span class="tag">You</span>Show our tents that reviewers say handle heat well. Show me in the browser.</div>
+    <span class="who c in4"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#F04E98" stroke="#1D1E24" stroke-width="1.2" stroke-linejoin="round"/></svg>Claude</span>
+    <div class="steps">
+      <div class="step ok" style="animation-delay:.8s"><span class="n">✓</span>Searched the products and reviews in Elastic</div>
+      <div class="step ok" style="animation-delay:1.0s"><span class="n">✓</span>Wrote server.js and index.html</div>
+      <div class="step fix" style="animation-delay:1.2s"><span class="n">!</span>Port 3000 busy, switched to 3001</div>
+      <div class="step ok" style="animation-delay:1.4s"><span class="n">✓</span>Running. Opened it in the browser</div>
+    </div>
+    <div class="msg in6"><span class="tag">You</span>Nice. Bigger photos, and sort by rating.</div>
+  </div>
+</div>
+<p class="note in6"><b>No programming language required.</b> If you can describe it, Claude can build it.</p>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>Everyone in the room already has an agent: Claude, running in the Code tab of Claude Desktop inside your lab.</p>
+<p>The split of work: <b>you are the product owner</b>. You decide who the app is for, what the first screen shows, what good looks like. <b>Claude does the how</b>: it writes the code, runs it, reads its own errors and fixes them.</p>
+<p>The window on the right is the loop you'll live in: ask in plain English, Claude works through steps (including fixing its own problems, the orange row), then you look at the result in the browser and ask for changes.</p>
+<p>For the non-coders: you won't need to read the code. Judge the screen.</p>
+</aside>
+</body>
+</html>

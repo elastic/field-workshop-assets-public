@@ -1,0 +1,49 @@
+{
+  "mappings": {
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "title": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 256
+          }
+        }
+      },
+      "applies_to": {
+        "type": "keyword"
+      },
+      "category": {
+        "type": "keyword"
+      },
+      "owner_team": {
+        "type": "keyword"
+      },
+      "status": {
+        "type": "keyword"
+      },
+      "version": {
+        "type": "keyword"
+      },
+      "last_reviewed": {
+        "type": "date"
+      },
+      "review_interval_days": {
+        "type": "integer"
+      },
+      "summary": {
+        "type": "text"
+      },
+      "steps": {
+        "type": "text",
+        "copy_to": "steps_semantic"
+      },
+      "steps_semantic": {
+        "type": "semantic_text"
+      }
+    }
+  }
+}

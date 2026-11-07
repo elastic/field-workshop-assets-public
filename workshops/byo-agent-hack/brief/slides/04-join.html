@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The join</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  h1{font-size:40px}
+  .q{position:absolute;left:72px;right:72px;top:178px;z-index:2;border:1px dashed var(--ink);background:#fff;padding:14px 20px;font:400 21px/1.4 var(--mono);color:var(--ink);letter-spacing:-.2px}
+  .q .tag{display:block;margin-bottom:4px;color:var(--grey)}
+  .join{position:absolute;left:72px;right:72px;top:296px;display:grid;grid-template-columns:1fr 34px 1fr 34px 1.3fr;align-items:stretch;z-index:2}
+  .join .op{display:flex;align-items:center;justify-content:center;font:500 26px var(--mono);color:var(--grey)}
+  .join .card{display:flex;flex-direction:column;gap:12px;padding:20px 22px;min-height:250px}
+  .card .who{font-size:12.5px}
+  .card ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .card li{font-size:18px;line-height:1.4;color:var(--char)}
+  .card li b{color:var(--ink)}
+  .ans p{font-size:19px;line-height:1.45;color:var(--ink)}
+  .ans p b{color:var(--blue)}
+  .ans .chips{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .src{bottom:62px}
+</style>
+</head>
+<body data-foot="The idea · The join">
+<div class="z">
+  <div class="eyebrow in1">The idea · <b>The join</b></div>
+  <h1 class="in2">Every money question needs both. <span class="b">Your app is the join.</span></h1>
+</div>
+<div class="q in3"><span class="tag">The money question</span>"Which of our tents should we promote, given what's trending, and what do our own reviews warn about?"</div>
+<div class="join">
+  <div class="card pv in4">
+    <span class="who"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#0B64DD" stroke-width="2"><rect x="4.5" y="10.5" width="15" height="10.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><path d="M12 14.5v3"/></svg>Private facts · Elastic</span>
+    <ul>
+      <li><b>Ridgeline Mesh 3P:</b> reviews praise airflow, 140 in stock in Denver</li>
+      <li><b>Summit Lite 2P:</b> 18 reviews say it runs hot above 85°F</li>
+    </ul>
+  </div>
+  <div class="op in4">+</div>
+  <div class="card pb in5">
+    <span class="who"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#02BCB7" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Public facts · Exa</span>
+    <ul>
+      <li><b>News:</b> heat wave on the Front Range this week</li>
+      <li><b>Forums:</b> trails reopening, campers asking about ventilated tents</li>
+    </ul>
+  </div>
+  <div class="op in5">→</div>
+  <div class="card cl ans in6">
+    <span class="who"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#F04E98" stroke="#1D1E24" stroke-width="1.2" stroke-linejoin="round"/></svg>One answer · your app</span>
+    <p><b>Promote Ridgeline Mesh</b> in Denver this week: heat wave plus trail reopenings, and our reviews praise its airflow. <b>Hold Summit Lite:</b> our own reviews say it runs hot.</p>
+    <div class="chips"><span class="chip pv">reviews</span><span class="chip pv">inventory</span><span class="chip pb">news</span><span class="chip pb">forum</span></div>
+  </div>
+</div>
+<p class="src in6"><b>Illustrative example from Mission 1.</b> Product names and reviews are fictional; the public facts would come from the live web on the day.</p>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>Here's the core idea in one example, from Mission 1.</p>
+<p>The question a merchandiser actually asks: which tents should we promote, given what's trending, and what do our own reviews warn about?</p>
+<p><b>Elastic</b> has the private half: our products, our reviews, our stock levels. <b>Exa</b> has the public half: the heat wave in the news, trails reopening, what campers are asking about on forums.</p>
+<p>Neither half answers the question. The <b>app you build is the join</b>: one answer, and every fact carries a label saying where it came from. Blue chips are our data, teal chips are the web.</p>
+<p>Every mission today has a money question shaped like this one.</p>
+</aside>
+</body>
+</html>

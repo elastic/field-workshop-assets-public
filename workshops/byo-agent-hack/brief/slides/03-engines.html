@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Two engines</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  .panes{position:absolute;left:72px;right:72px;top:200px;display:grid;grid-template-columns:1fr 1fr;gap:32px;z-index:2}
+  .pane{background:#fff;border:1px solid var(--ink);padding:22px 26px 24px;display:flex;flex-direction:column;gap:14px}
+  .pane.pv{box-shadow:8px 8px 0 var(--blue)}
+  .pane.pb{box-shadow:8px 8px 0 var(--teal)}
+  .pane .hd{display:flex;align-items:center;justify-content:space-between}
+  .pane h3{font:600 28px/1.2 var(--sans);letter-spacing:-.5px}
+  .pane.pv h3 span{color:var(--blue)}
+  .pane ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:2px}
+  .pane li{font-size:20px;line-height:1.4;color:var(--char);padding-left:18px;position:relative}
+  .pane li::before{content:'';position:absolute;left:0;top:10px;width:8px;height:8px;background:var(--ink)}
+  .pane.pv li::before{background:var(--blue)}
+  .pane.pb li::before{background:var(--teal)}
+  .pane li b{color:var(--ink)}
+  .pane .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+  .strip{position:absolute;left:72px;right:72px;top:540px;font-size:20px;line-height:1.4;color:var(--char);z-index:2;border-top:1px solid var(--ink);padding-top:14px}
+  .strip b{color:var(--ink)}
+</style>
+</head>
+<body data-foot="The idea · Two engines">
+<div class="z">
+  <div class="eyebrow in1">The idea · <b>Two search engines</b></div>
+  <h1 class="in2">Elastic knows your world. <span class="b">Exa knows the world.</span></h1>
+</div>
+<div class="panes">
+  <div class="pane pv in3">
+    <div class="hd"><span class="who"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#0B64DD" stroke-width="2"><rect x="4.5" y="10.5" width="15" height="10.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><path d="M12 14.5v3"/></svg>Private · Elastic</span><span class="tag"><i>Elasticsearch Serverless</i></span></div>
+    <h3>What only your organization knows.</h3>
+    <ul>
+      <li><b>Your data:</b> products, clients, tickets, notes</li>
+      <li><b>Semantic and hybrid search:</b> meaning plus keywords</li>
+      <li><b>Fresh as your data:</b> updated when you index it</li>
+    </ul>
+    <div class="chips"><span class="chip pv">semantic_text</span><span class="chip pv">Jina embeddings</span><span class="chip">Elastic CLI</span></div>
+  </div>
+  <div class="pane pb in4">
+    <div class="hd"><span class="who"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#02BCB7" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Public · Exa</span><span class="tag"><i>Web search API</i></span></div>
+    <h3>What the world is saying today.</h3>
+    <ul>
+      <li><b>The live web:</b> news, forums, advisories, launches</li>
+      <li><b>Search by meaning:</b> built for agents, returns clean text</li>
+      <li><b>Fresh as today:</b> filter by date and domain</li>
+    </ul>
+    <div class="chips"><span class="chip pb">News</span><span class="chip pb">Forums</span><span class="chip pb">Advisories</span><span class="chip">With sources</span></div>
+  </div>
+</div>
+<p class="strip in5"><b>They complement each other.</b> Neither alone answers your money question. Your app asks both.</p>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>Two search engines, two kinds of knowledge.</p>
+<p><b>Elastic</b> is the private engine. It holds what only your organization knows: your product catalog, your clients, your tickets and notes. It does semantic and hybrid search: semantic_text fields embed your text with Jina models automatically, so search works on meaning, and hybrid adds keyword precision on top. Claude drives it with the Elastic CLI. It is as fresh as the data you put in.</p>
+<p><b>Exa</b> is the public engine: a web search API built for agents. News, forums, security advisories, product launches, as of today, with the source URL for every result.</p>
+<p>Neither is enough on its own. Your data doesn't know about this morning's news, and the web doesn't know your customers. That's the whole point of today.</p>
+</aside>
+</body>
+</html>

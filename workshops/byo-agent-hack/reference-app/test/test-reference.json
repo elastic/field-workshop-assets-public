@@ -1,0 +1,24 @@
+{
+  "mission": "m3-secops",
+  "title": "Are We Exposed?",
+  "persona": "Security engineer at Northwind Robotics (fictional)",
+  "banner": "Test config. Fictional company, mock data.",
+  "money_question": "Which of our hosts are exposed to the latest OpenSSL advisory, and what should we patch first?",
+  "money_prompt": "You are a security analyst for Northwind Robotics. Join the private asset inventory and incident history with live public advisories.",
+  "indices": [
+    {"name": "secops-assets", "label": "Assets", "title_field": "hostname",
+     "text_fields": ["notes"], "semantic_field": "notes_semantic",
+     "display_fields": ["hostname", "software", "version", "environment", "owner_team"],
+     "filters": ["environment", "software"], "date_field": "last_seen"},
+    {"name": "secops-incidents", "label": "Incidents", "title_field": "title",
+     "text_fields": ["summary"],
+     "display_fields": ["severity", "opened"],
+     "filters": ["severity"]}
+  ],
+  "exa": {"default_query": "OpenSSL 3.0 security advisory", "num_results": 6, "category": "news"},
+  "examples": [
+    "Which prod hosts run openssl older than 3.0.14?",
+    "What are security researchers saying about OpenSSL this week?",
+    "Did any recent incident involve an openssl upgrade, and is there a new advisory that matters?"
+  ]
+}

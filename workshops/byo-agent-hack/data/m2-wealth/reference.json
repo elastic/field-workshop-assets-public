@@ -1,0 +1,138 @@
+{
+  "mission": "m2-wealth",
+  "title": "Client Morning Brief",
+  "persona": "Financial advisor (Priya Halloran) at Quillfeather Wealth Partners, a fictional wealth management firm",
+  "money_question": "Which of my clients are exposed to today's news, and what should I say to each?",
+  "money_prompt": "You are a morning-brief assistant for a financial advisor at Quillfeather Wealth Partners (a fictional firm; all clients are fictional). You get two inputs: (1) PRIVATE hits from Elasticsearch: client profiles (wealth-clients), their holdings with weight_pct and unrealized_gain (wealth-holdings), the advisor's CRM notes (wealth-advisor-notes) and house research (wealth-research); (2) PUBLIC web results from Exa about today's market news (earnings, guidance changes, analyst moves, rates, CPI, oil). Match each news item to the tickers it affects, including indirect exposure through sector and index ETFs (e.g. NVDA news also hits holders of SMH, QQQ, XLK, VGT, VOO, SPY). Then produce a per-client brief, most urgent first: client name and advisor; which holding(s) are exposed and how big (weight_pct, market_value); the news in one line with its source URL; anything in the CRM notes that changes what to do (standing instructions such as 'sell half if it drops 10%', 'call me the same day on any X news', income needs, upcoming cash needs, stated worries); and 2-3 sentences the advisor could actually say, in plain language that matches the client's risk_profile and goals. Flag standing instructions and call-me requests as ACTION. Never invent news or prices: only cite what the web results say, and say when a price move is not confirmed. Do not give personalized investment advice as fact; phrase as talking points for the advisor. Always end with: 'Not investment advice. Fictional clients for a workshop demo.'",
+  "indices": [
+    {
+      "name": "wealth-clients",
+      "label": "Clients",
+      "title_field": "name",
+      "text_fields": [
+        "goals"
+      ],
+      "semantic_field": "goals_semantic",
+      "display_fields": [
+        "name",
+        "advisor",
+        "account_type",
+        "risk_profile",
+        "age",
+        "state",
+        "total_portfolio_value"
+      ],
+      "filters": [
+        "advisor",
+        "account_type",
+        "risk_profile",
+        "state"
+      ],
+      "date_field": "last_review_date"
+    },
+    {
+      "name": "wealth-holdings",
+      "label": "Holdings",
+      "title_field": "symbol",
+      "text_fields": [],
+      "semantic_field": null,
+      "display_fields": [
+        "client_id",
+        "symbol",
+        "asset_name",
+        "sector",
+        "weight_pct",
+        "market_value",
+        "unrealized_gain",
+        "account_wrapper"
+      ],
+      "filters": [
+        "symbol",
+        "sector",
+        "instrument_type",
+        "account_wrapper"
+      ],
+      "date_field": "purchase_date"
+    },
+    {
+      "name": "wealth-advisor-notes",
+      "label": "Advisor notes",
+      "title_field": "client_name",
+      "text_fields": [
+        "note"
+      ],
+      "semantic_field": "note_semantic",
+      "display_fields": [
+        "client_name",
+        "advisor",
+        "date",
+        "channel",
+        "symbols_mentioned",
+        "note"
+      ],
+      "filters": [
+        "advisor",
+        "channel",
+        "symbols_mentioned"
+      ],
+      "date_field": "date"
+    },
+    {
+      "name": "wealth-research",
+      "label": "House research",
+      "title_field": "title",
+      "text_fields": [
+        "content"
+      ],
+      "semantic_field": "content_semantic",
+      "display_fields": [
+        "title",
+        "report_type",
+        "house_rating",
+        "symbols",
+        "published_date",
+        "author"
+      ],
+      "filters": [
+        "report_type",
+        "symbols",
+        "sectors",
+        "house_rating"
+      ],
+      "date_field": "published_date"
+    },
+    {
+      "name": "wealth-assets",
+      "label": "Assets",
+      "title_field": "symbol",
+      "text_fields": [
+        "name"
+      ],
+      "semantic_field": null,
+      "display_fields": [
+        "symbol",
+        "name",
+        "instrument_type",
+        "sector",
+        "price",
+        "dividend_yield_pct"
+      ],
+      "filters": [
+        "instrument_type",
+        "sector"
+      ],
+      "date_field": "price_date"
+    }
+  ],
+  "exa": {
+    "default_query": "stock market news today earnings guidance analyst upgrade downgrade Fed rates CPI oil",
+    "num_results": 8,
+    "category": "news"
+  },
+  "examples": [
+    "Which of Priya Halloran's clients asked to be called the same day about news on a specific stock?",
+    "What is today's news on Nvidia, Apple, Eli Lilly and Exxon, and why does it matter?",
+    "Which of my clients are exposed to today's news, and what should I say to each?"
+  ],
+  "banner": "Not investment advice. Fictional clients and advisors; real tickers."
+}

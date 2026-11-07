@@ -1,0 +1,49 @@
+{
+  "mappings": {
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "title": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 256
+          }
+        }
+      },
+      "report_type": {
+        "type": "keyword"
+      },
+      "author": {
+        "type": "keyword"
+      },
+      "published_date": {
+        "type": "date"
+      },
+      "symbols": {
+        "type": "keyword"
+      },
+      "sectors": {
+        "type": "keyword"
+      },
+      "themes": {
+        "type": "keyword"
+      },
+      "sentiment": {
+        "type": "keyword"
+      },
+      "house_rating": {
+        "type": "keyword"
+      },
+      "content": {
+        "type": "text",
+        "copy_to": "content_semantic"
+      },
+      "content_semantic": {
+        "type": "semantic_text"
+      }
+    }
+  }
+}
