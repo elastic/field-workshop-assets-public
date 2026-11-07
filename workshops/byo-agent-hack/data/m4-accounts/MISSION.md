@@ -7,7 +7,7 @@ You carry 40 big accounts, and you have a meeting with one of them tomorrow.
 Your CRM knows what they told you. The news knows what they announced since.
 Nobody has joined the two, so you walk in blind every time.
 
-> The accounts are real public companies. Every interaction in this data is fictional (made-up call notes, tickets and deals that use real company names). No real people appear: contacts are roles only.
+> **Real company names, not real events.** The accounts are real public companies so live web search has something to find. Every call note, deal, ticket, project codename and competitor evaluation in this data is made up: none of it happened. No real people appear; contacts are roles only.
 
 **Your private data (Elastic):**
 - `accounts-crm`: one record per account: ticker, industry, stage, ARR, renewal date, health, champion role, account summary (40 docs)

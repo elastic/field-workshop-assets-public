@@ -4,9 +4,10 @@ You are an account executive at **Brindlewave**, a fictional data reliability Sa
 Pipelines (pipeline observability), Flows (orchestration), Lineage and Quality, and it runs a collector agent
 called `bw-agent`. The CRM covers 40 accounts.
 
-> **Fictional interactions with real company names; no real people.** The accounts are real public
+> **Real company names, not real events; no real people.** The accounts are real public
 > companies (real tickers and websites) so that live web search has something to find. Every call note,
-> deal, ticket and project codename is made up. Customer contacts appear only as roles ("their VP of Data
+> deal, ticket, project codename and competitor evaluation is made up: none of it happened. Never present
+> anything from these indices as a fact about the real company. Customer contacts appear only as roles ("their VP of Data
 > Platform"), never by name. The `account_owner` and `owner` values are fictional Brindlewave sales reps.
 > Nothing here says anything about what really happened at these companies.
 
