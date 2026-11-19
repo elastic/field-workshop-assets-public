@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The 3 a.m. problem</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  .cards{top:232px;grid-template-columns:repeat(3,1fr);gap:22px}
+  .cards .card{min-height:236px;padding:22px 22px 20px}
+  .cards .card h3{font-size:22px}
+  .cards .card p{font-size:15.5px;line-height:1.5}
+  .cards .card .row{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:4px}
+  .quote{position:absolute;left:72px;right:72px;top:510px;z-index:2;font:400 18px/1.5 var(--mono);color:var(--ink);letter-spacing:-.2px;border-left:3px solid var(--blue);padding-left:18px}
+  .quote .tag{display:block;margin-top:8px;color:var(--grey);font-weight:500}
+</style>
+</head>
+<body data-foot="Why an AI SRE · The 3 a.m. problem">
+<div class="z">
+  <div class="eyebrow in1">Why an AI SRE · <b>The 3 a.m. problem</b></div>
+  <h1 class="in2">You get paged. <span class="b">Most of the first minutes go to finding your bearings.</span></h1>
+</div>
+<div class="cards">
+  <div class="card warn in3">
+    <div class="row"><i class="cube r"></i><i class="cube o"></i><i class="cube y"></i><i class="cube r"></i><i class="cube o"></i><i class="cube y"></i><i class="cube o"></i></div>
+    <span class="tag">01 · <i>Signals</i></span>
+    <h3>Too much to look at</h3>
+    <p>Dashboards, logs, traces, alerts from five services. Which one changed first, and which ones are just reacting?</p>
+  </div>
+  <div class="card warn in4">
+    <div class="row"><i class="cube s"></i><i class="cube s"></i><i class="cube s"></i></div>
+    <span class="tag">02 · <i>Knowledge</i></span>
+    <h3>It lives in people's heads</h3>
+    <p>Which change needs a ticket, who owns the cart, what to try first. The person who knows is asleep, or left last year.</p>
+  </div>
+  <div class="card hot in5">
+    <div class="row"><i class="cube p"></i></div>
+    <span class="tag">03 · <i>The idea</i></span>
+    <h3>A teammate that does the first pass</h3>
+    <p>Something that reads the telemetry, tests explanations, and hands you a likely cause with evidence. And learns how your team works.</p>
+  </div>
+</div>
+<div class="quote in6">"Knowledge of how your system fits together usually sits with a few engineers. A new SRE has the skills but not the knowledge, and AI models start with the same gap."<span class="tag">Elastic docs · Nightshift overview</span></div>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>Start with the problem every on-call engineer knows.</p>
+<p><b>Too many signals.</b> When something breaks, every service downstream complains too. The hard part is finding which change came first.</p>
+<p><b>Knowledge in people's heads.</b> Change policies, who owns what, what to try first. It isn't in the telemetry, so neither a new hire nor an AI model knows it on day one.</p>
+<p>That second point is the arc of today's workshop: first Nightshift works the shift without your team's knowledge, then you teach it, then you see the difference.</p>
+</aside>
+</body>
+</html>

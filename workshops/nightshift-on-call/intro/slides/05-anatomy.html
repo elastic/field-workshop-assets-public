@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Anatomy of an investigation</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  h1{font-size:42px;max-width:1136px}
+  .win{left:72px;top:186px;width:720px}
+  .inv{padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px}
+  .inv .ask{font:400 13px/1.45 var(--mono);color:var(--char);border:1px dashed var(--line);padding:7px 10px}
+  .inv .ask b{color:var(--ink);font-weight:500}
+  .inv h4{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .inv h4 .n{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;background:var(--ink);color:#fff;font-size:10.5px;letter-spacing:0}
+  .inv .verdict{font-size:14.5px;line-height:1.45;color:var(--ink)}
+  .hyp{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;font-size:13.5px;line-height:1.35;color:var(--char);align-items:center}
+  .hyp .st{font:500 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--grey);border:1px solid var(--line);padding:1px 6px}
+  .hyp .c{font:500 12px var(--mono);color:var(--char);text-align:right}
+  .inv .prop{font-size:13.5px;line-height:1.4;color:var(--char)}
+  .inv .prop b{color:var(--ink)}
+  .legend{position:absolute;left:840px;right:72px;top:186px;z-index:2;display:flex;flex-direction:column;gap:16px}
+  .legend div{font-size:15px;line-height:1.45;color:var(--char);border-top:1px solid var(--ink);padding-top:8px}
+  .legend .tag{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .legend .tag .n{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;background:var(--ink);color:#fff;font-size:10.5px}
+</style>
+</head>
+<body data-foot="Elastic Nightshift · Anatomy of an investigation">
+<div class="z">
+  <div class="eyebrow in1">Elastic Nightshift · <b>Anatomy of an investigation</b></div>
+  <h1 class="in2">What you get back. <span class="b">A verdict you can check.</span></h1>
+</div>
+<div class="win in3">
+  <div class="bar"><i></i><i></i><i></i><span>Investigation · Astronomy Shop Checkout Path Health Check</span></div>
+  <div class="inv">
+    <div class="ask"><b>Asked:</b> Give me a quick health check of the Astronomy Shop checkout path. Which services are involved and are any of them erroring right now?</div>
+    <div><h4><span class="n">1</span>Verdict</h4>
+      <div class="verdict">Cause not confirmed: no active fault found. The checkout path is healthy, and the only errors are off the request path.</div></div>
+    <div><h4><span class="n">2</span>Hypotheses · confidence</h4>
+      <div class="hyp">
+        <span>Core checkout service erroring now</span><span class="st">Dismissed</span><span class="c">0.05</span>
+        <span>Load generator errors hitting checkout path</span><span class="st">Dismissed</span><span class="c">0.05</span>
+        <span>Accounting service errors from checkout events</span><span class="st">Dismissed</span><span class="c">0.10</span>
+      </div></div>
+    <div><h4><span class="n">3</span>Evidence</h4>
+      <div class="prop">All 23 order placements in the window completed without error, including every downstream call.</div></div>
+    <div><h4><span class="n">4</span>Proposed action · pending</h4>
+      <div class="prop"><b>Check Kafka orders topic after accounting error.</b> One "Unknown topic or partition" error; it did not recur, so this is low priority.</div></div>
+  </div>
+</div>
+<div class="legend">
+  <div class="in4"><span class="tag"><span class="n">1</span>Verdict</span>The likely cause, or an honest "not confirmed".</div>
+  <div class="in4"><span class="tag"><span class="n">2</span>Hypotheses</span>Every explanation it tested, with what it ran and why it kept or dropped each one.</div>
+  <div class="in5"><span class="tag"><span class="n">3</span>Evidence</span>Counts, charts and log lines from your own telemetry. Check one yourself.</div>
+  <div class="in5"><span class="tag"><span class="n">4</span>Proposed actions</span>Waiting for you. Nothing runs until you decide.</div>
+</div>
+<div class="src">Excerpt from a real investigation in our test lab, 2026-11-19, on a healthy shop. It took under 2 minutes. Text shortened. Your results will vary.</div>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>This is a real investigation from our test lab, run on a healthy shop. We asked for a health check of checkout.</p>
+<p>Look at the shape, because you'll read three of these today:</p>
+<ul><li><b>Verdict.</b> Here it says "cause not confirmed: no active fault found". It doesn't invent a problem to look useful.</li>
+<li><b>Hypotheses.</b> It tested three explanations and dismissed all three. Each one says what it ran and what it found.</li>
+<li><b>Evidence.</b> Numbers from your own telemetry. During the pages, check at least one of them yourself in Discover.</li>
+<li><b>Proposed actions.</b> Pending until you decide.</li></ul>
+<p>It took under 2 minutes. Timing and wording vary from run to run.</p>
+</aside>
+</body>
+</html>

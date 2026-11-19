@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ready for your shift</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  h1{font-size:72px;line-height:1;letter-spacing:-2.8px;margin-top:170px;max-width:640px}
+  .sub{font-size:18px;max-width:520px;margin-top:22px}
+  .cta{margin-top:34px;display:flex;gap:14px;align-items:center}
+  #hero{left:640px;top:0;width:640px;height:720px}
+</style>
+</head>
+<body data-foot="Nightshift On-Call · Ready">
+<div class="l">
+  <div class="eyebrow in1">Nightshift On-Call · <b>Next</b></div>
+  <h1 class="in2">Ready for your shift. <span class="b">Click Check.</span></h1>
+  <p class="sub in3">Your lab should be built by now. If Check says it's still waiting for something, give it another minute and try again.</p>
+  <div class="cta in4"><span class="btn fill">Check</span><span class="tag"><i>in the Instruqt assignment panel</i></span></div>
+</div>
+<svg id="hero" class="iso" viewBox="0 0 640 720"></svg>
+<script src="style/eweb.js"></script>
+<script>
+(function(){
+  EW.dots({x: 660, y: 60, w: 620, h: 600, seed: 9, blobs: 5, thr: .5});
+  const sc = EW.iso(document.getElementById('hero'), {ox: 300, oy: 300, s: .8});
+  sc.rect({x: -20, y: -20, w: 260, d: 260, z: 0, delay: .1});
+  sc.box({x: 0, y: 0, w: 220, d: 220, h: 36, c: 'slate', stroke: false, delay: .15, drop: 100, order: -1000});
+  for (let k = 0; k < 6; k++) sc.box({x: 20 + (k % 3) * 34, y: 130 + Math.floor(k / 3) * 34, w: 22, d: 22, h: 22, z: 36, c: 'blue', delay: .4 + k * .05, drop: 60, order: 1});
+  sc.box({x: 140, y: 30, w: 56, d: 56, h: 56, z: 36, c: 'pink', delay: .9, drop: 60, float: 5, floatSpeed: 1.1, order: 2});
+  sc.label({at: [20, 196, 47], side: 'l', len: 50, title: 'The shop', sub: 'All green', delay: 1.2});
+  sc.label({at: [196, 30, 92], side: 'r', len: 50, title: 'Nightshift', sub: 'On call with you', delay: 1.4});
+  sc.run();
+})();
+</script>
+<aside class="notes">
+<p>That's the brief. When your lab finishes building, click <b>Check</b> to start your shift.</p>
+<p>If Check fails, it tells you what it's waiting for, usually the shop still starting or Nightshift still learning. Wait a minute and try again.</p>
+</aside>
+</body>
+</html>

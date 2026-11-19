@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cost and guardrails</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  .cards{top:228px;grid-template-columns:repeat(3,1fr);gap:22px}
+  .cards .card{min-height:250px;padding:22px 22px 20px}
+  .cards .card h3{font-size:21px}
+  .cards .card p{font-size:15.5px;line-height:1.5}
+  .cards .card .stat{font-size:48px;letter-spacing:-1.6px;margin:2px 0 2px}
+  .note{position:absolute;left:72px;right:72px;top:516px;z-index:2;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;border:1px dashed var(--slate);background:#fff;padding:14px 16px;font-size:15px;line-height:1.5;color:var(--char)}
+  .note b{color:var(--ink)}
+</style>
+</head>
+<body data-foot="Your shift · Cost and guardrails">
+<div class="z">
+  <div class="eyebrow in1">Your shift · <b>Cost and guardrails</b></div>
+  <h1 class="in2">Investigations use an AI model. <span class="b">Limits keep the spend predictable.</span></h1>
+</div>
+<div class="cards">
+  <div class="card in3">
+    <span class="tag">01 · <i>Cost</i></span>
+    <h3>Billed by tokens</h3>
+    <div class="stat">$4–7</div>
+    <p>Our range for one learner's shift. Our full end-to-end test shift came to about $5.60. Yours will vary; challenge 7 shows your real number.</p>
+  </div>
+  <div class="card in4">
+    <span class="tag">02 · <i>Limits</i></span>
+    <h3>Daily run limits</h3>
+    <div class="stat">10</div>
+    <p>Manual investigations your lab allows today. That's room for three pages plus retries. Admins set these limits in Settings.</p>
+  </div>
+  <div class="card in5">
+    <span class="tag">03 · <i>Preview</i></span>
+    <h3>Tech preview</h3>
+    <p>Nightshift is in tech preview. Screens and wording can change between releases, so a label in the instructions may differ slightly from yours.</p>
+  </div>
+</div>
+<div class="note in6"><span class="chip">Not today</span><span><b>Detection.</b> Nightshift can also watch your data for problems that no alert catches. It needs hours of data to learn what normal looks like, more than a 90-minute lab, so today every page starts from an alert or a customer report.</span></div>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p><b>Cost.</b> Nightshift is billed by the model tokens it uses. Our full end-to-end test shift, three investigations with follow-ups plus learning the shop, came to about $5.60. With a retry or two, expect roughly $4–7. Yours will vary. Challenge 7 shows what your shift actually cost.</p>
+<p><b>Limits.</b> Daily run limits cap spend. We raised your lab's limit to 10 manual investigations, which covers three pages with room for retries.</p>
+<p><b>Tech preview.</b> Labels and screens can change between releases.</p>
+<p><b>Detection</b> is the other half of Nightshift: it watches your data for problems no alert covers. It needs time to learn your baseline, more than a 90-minute lab gives it, so we leave it off today and start every page from an alert or a report.</p>
+</aside>
+</body>
+</html>

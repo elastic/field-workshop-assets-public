@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rules of the shift</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  .cards{top:216px;grid-template-columns:repeat(4,1fr);gap:20px}
+  .cards .card{min-height:250px;padding:22px 20px 20px}
+  .cards .card .num{font:500 44px/1 var(--sans);letter-spacing:-1.5px;color:var(--blue)}
+  .cards .card h3{font-size:20px}
+  .cards .card p{font-size:15px;line-height:1.5}
+  .card.pk{border-color:var(--ink);box-shadow:6px 6px 0 var(--pink)}
+  .card.pk .num{color:var(--pink)}
+</style>
+</head>
+<body data-foot="Your shift · Rules of the shift">
+<div class="z">
+  <div class="eyebrow in1">Your shift · <b>Rules of the shift</b></div>
+  <h1 class="in2">Four rules. <span class="b">The same ones as a real rotation.</span></h1>
+</div>
+<div class="cards">
+  <div class="card in3"><div class="num">1</div><h3>Real failures</h3><p>Every page is a real failure in the shop: its own feature flags, or a container that stops. Nothing is mocked or replayed.</p></div>
+  <div class="card in4"><div class="num">2</div><h3>Real evidence</h3><p>Everything Nightshift reports comes from the shop's telemetry in your project. Check at least one piece yourself.</p></div>
+  <div class="card pk in5"><div class="num">3</div><h3>You decide</h3><p>Nightshift recommends. You make the fix, through the same screens and commands you'd use at work.</p></div>
+  <div class="card in6"><div class="num">4</div><h3>Results vary</h3><p>It's an AI model reading live data. Your investigation won't read word for word like your neighbor's.</p></div>
+</div>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>Four rules for today.</p>
+<ul><li><b>Real failures.</b> Each page is caused by the demo's own feature flags or by stopping a container, the same tools game-day teams use.</li>
+<li><b>Real evidence.</b> Nightshift sees only your project's telemetry. When it gives you a number, check one in Discover.</li>
+<li><b>You decide.</b> You do every fix yourself: the flag page, or a Docker command.</li>
+<li><b>Results vary.</b> Two people running the same page will get different wording and sometimes different emphasis. That's expected, and it's a good conversation in the room.</li></ul>
+</aside>
+</body>
+</html>

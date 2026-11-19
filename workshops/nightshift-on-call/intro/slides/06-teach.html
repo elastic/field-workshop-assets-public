@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Teaching it</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  h1{max-width:1100px}
+  .grid{position:absolute;left:72px;right:72px;top:236px;display:grid;grid-template-columns:1fr 1fr;gap:26px;z-index:2}
+  .col .tag{display:block;margin-bottom:10px;color:var(--grey)}
+  .row{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start;border-top:1px solid var(--line);padding:12px 0}
+  .row:last-child{border-bottom:1px solid var(--line)}
+  .row h3{font:600 17px/1.25 var(--sans);letter-spacing:-.2px;color:var(--ink)}
+  .row p{font-size:15px;line-height:1.45;color:var(--char)}
+  .col.you .row{border-color:var(--ink)}
+  .ex{position:absolute;left:72px;right:72px;top:436px;z-index:2;display:flex;gap:16px;align-items:stretch}
+  .ex .card{flex:1;font-size:15px;line-height:1.45;color:var(--char)}
+  .ex .card b{color:var(--ink)}
+</style>
+</head>
+<body data-foot="Elastic Nightshift · Teaching it">
+<div class="z">
+  <div class="eyebrow in1">Elastic Nightshift · <b>Teaching it</b></div>
+  <h1 class="in2">Onboard it like a new hire. <span class="b">Tell it how your team works.</span></h1>
+</div>
+<div class="grid">
+  <div class="col in3">
+    <span class="tag">What it learns on its own</span>
+    <div class="row"><h3>Knowledge indicators</h3><p>Facts it extracts from your data: services, dependencies, technologies.</p></div>
+    <div class="row"><h3>Wiki and Memory</h3><p>What each investigation found, saved for the next one.</p></div>
+  </div>
+  <div class="col you in4">
+    <span class="tag">What only your team can tell it</span>
+    <div class="row"><h3>Custom context</h3><p>Your rules and conventions, added to every investigation. For example, a change policy.</p></div>
+    <div class="row"><h3>Runbooks</h3><p>How your team handles one service: owner, first checks, escalation.</p></div>
+  </div>
+</div>
+<div class="ex">
+  <div class="card in5"><b>Before:</b> Nightshift can find the change that broke something. It can't know whether that change was allowed.</div>
+  <div class="card hot in6"><b>After:</b> one policy and one runbook, written in plain language, and it can tell you which rule was broken and who to call.</div>
+</div>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>Nightshift learns a lot on its own: it reads your data and pulls out facts about your services, and after every investigation it saves what it found to its Wiki and Memory.</p>
+<p>What it can't learn from telemetry is <b>how your team works</b>. Which changes need a ticket. Who owns the cart. What to check first. That's the same thing you'd tell a new hire in their first week.</p>
+<p>In challenge 5 you give it two things: a change policy, as custom context, and a runbook for one service. Then page 3 shows whether it uses them.</p>
+<p>No numbers here on purpose. You'll see the difference yourself on page 3.</p>
+</aside>
+</body>
+</html>

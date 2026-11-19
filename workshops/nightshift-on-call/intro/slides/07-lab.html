@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your lab</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  .flow{position:absolute;left:72px;right:72px;top:238px;display:grid;grid-template-columns:1.35fr 28px 1fr 28px 1fr;align-items:stretch;z-index:2}
+  .node{min-height:262px;border:1px solid var(--line);background:#fff;padding:18px 18px 16px;display:flex;flex-direction:column;gap:9px}
+  .node .tag{color:var(--grey)}
+  .node h3{font:600 20px/1.2 var(--sans);letter-spacing:-.3px}
+  .node p{font-size:15px;line-height:1.45;color:var(--char)}
+  .node.ai{border-color:var(--ink);box-shadow:6px 6px 0 var(--blue)}
+  .node.ns{border-color:var(--ink);box-shadow:6px 6px 0 var(--pink)}
+  .svcs{display:flex;flex-wrap:wrap;gap:5px}
+  .svcs .chip{font-size:11px;padding:3px 7px}
+  .ar{display:flex;align-items:center;justify-content:center;font:500 18px var(--mono);color:var(--ink)}
+  .tabs{position:absolute;left:72px;right:72px;top:540px;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .tabs div{font-size:14px;line-height:1.45;color:var(--char);border-top:1px solid var(--ink);padding-top:8px}
+  .tabs .tag{display:block;margin-bottom:3px}
+</style>
+</head>
+<body data-foot="Your shift · Your lab">
+<div class="z">
+  <div class="eyebrow in1">Your shift · <b>Your lab</b></div>
+  <h1 class="in2">A real shop, real telemetry. <span class="b">All yours.</span></h1>
+</div>
+<div class="flow">
+  <div class="node in3"><div class="tag">01 · The app</div><h3>Astronomy Shop</h3>
+    <p>The OpenTelemetry Demo, unmodified. Simulated shoppers browse and buy all day.</p>
+    <div class="svcs"><span class="chip">frontend</span><span class="chip">checkout</span><span class="chip">payment</span><span class="chip">cart</span><span class="chip">valkey</span><span class="chip">kafka</span><span class="chip">accounting</span><span class="chip">fraud-detection</span><span class="chip">flagd</span><span class="chip">+ more</span></div></div>
+  <div class="ar in4">→</div>
+  <div class="node ai in4"><div class="tag">02 · Your project</div><h3>Elastic Observability</h3><p>A new Serverless project, just for you. The shop sends its logs, metrics and traces with OpenTelemetry.</p></div>
+  <div class="ar in5">→</div>
+  <div class="node ns in5"><div class="tag">03 · Your teammate</div><h3>Elastic Nightshift</h3><p>Reads only that telemetry. It has no back door into the shop and no hints from us.</p></div>
+</div>
+<div class="tabs in6">
+  <div><span class="tag">Kibana</span>Nightshift, alerts and Discover.</div>
+  <div><span class="tag">Shop</span>The storefront. Try it when a page comes in.</div>
+  <div><span class="tag">Feature flags</span>The shop's own flag page.</div>
+  <div><span class="tag">Terminal</span>Plain Docker commands on the shop's host.</div>
+</div>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>Your lab is three parts, and you have your own copy of all three.</p>
+<ul><li><b>The Astronomy Shop</b>: the CNCF OpenTelemetry Demo, about 20 services, unmodified. A load generator plays the customers.</li>
+<li><b>Your Elastic Observability project</b> on Serverless, created for you a few minutes ago. The shop sends its telemetry to it with the demo's own OpenTelemetry collector.</li>
+<li><b>Elastic Nightshift</b> reads only that telemetry. We don't feed it answers.</li></ul>
+<p>Four tabs: Kibana for Nightshift, the shop itself, the shop's feature-flag page, and a terminal for Docker commands.</p>
+</aside>
+</body>
+</html>

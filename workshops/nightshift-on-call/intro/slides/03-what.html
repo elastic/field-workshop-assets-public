@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>What Nightshift is</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  h1{max-width:1100px}
+  .chips{margin-top:16px;display:flex;gap:8px}
+  .cards{top:240px;grid-template-columns:repeat(3,1fr);gap:22px}
+  .cards .card{min-height:260px;padding:24px 24px 22px}
+  .cards .card h3{font-size:22px}
+  .cards .card p{font-size:16px;line-height:1.5}
+  .cards .card .chips{margin-top:auto;flex-wrap:wrap;gap:6px}
+  .card.pk{border-color:var(--ink);box-shadow:6px 6px 0 var(--pink)}
+</style>
+</head>
+<body data-foot="Elastic Nightshift · What it is">
+<div class="z">
+  <div class="eyebrow in1">Elastic Nightshift · <b>What it is</b></div>
+  <h1 class="in2">An AI SRE, <span class="b">inside Elastic Observability.</span></h1>
+  <div class="chips in3"><span class="chip on">Observability Serverless</span><span class="chip">Complete tier</span><span class="chip">Tech preview</span></div>
+</div>
+<div class="cards">
+  <div class="card hot in3">
+    <span class="tag">01 · <i>Investigates</i></span>
+    <h3>Does the first pass</h3>
+    <p>Queries your logs, metrics and traces, tests explanations, and gives you a likely cause with the evidence behind it.</p>
+    <div class="chips"><span class="chip on">Hypotheses</span><span class="chip">Evidence</span></div>
+  </div>
+  <div class="card in4">
+    <span class="tag">02 · <i>Learns</i></span>
+    <h3>Gets better with use</h3>
+    <p>Learns your services from your data, saves what each investigation found, and follows the context your team gives it.</p>
+    <div class="chips"><span class="chip on">Wiki</span><span class="chip">Memory</span><span class="chip">Custom context</span></div>
+  </div>
+  <div class="card pk in5">
+    <span class="tag">03 · <i>You decide</i></span>
+    <h3>Never changes your system</h3>
+    <p>It proposes actions. You apply or decline each one. Conclusions can be wrong, so you check its reasoning first.</p>
+    <div class="chips"><span class="chip on">Proposals</span><span class="chip">Your call</span></div>
+  </div>
+</div>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>Elastic Nightshift is an AI site reliability engineer built into Elastic Observability on Serverless. It's in <b>tech preview</b>, on the Complete tier.</p>
+<p>Three things to remember:</p>
+<ul><li><b>It investigates.</b> It queries the telemetry you already have, tests hypotheses, and returns a likely cause with evidence.</li>
+<li><b>It learns.</b> From your data, from its own investigations, and from what you tell it.</li>
+<li><b>You decide.</b> It never changes your environment. It proposes; you apply or decline.</li></ul>
+<p>The docs say it plainly: conclusions can be wrong. Today you practice checking its evidence before you act.</p>
+</aside>
+</body>
+</html>

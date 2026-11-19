@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nightshift On-Call: Brief</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{--blue:#0B64DD;--ink:#1D1E24;--char:#343741;--grey:#69707D;--grey-l:#98A2B3;--line:#D3DAE6;--bg:#F5F7FA;--pink:#F04E98;
+    --sans:'Inter',-apple-system,system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--barh:52px;--notesw:0px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:var(--bg);font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  body.notes-on{--notesw:360px}
+  #stage{position:absolute;left:0;top:0;right:var(--notesw);bottom:var(--barh);display:flex;align-items:center;justify-content:center}
+  #frame-wrap{width:1280px;height:720px;transform-origin:center center;background:#fff;box-shadow:0 1px 0 var(--line),0 12px 40px rgba(29,30,36,.08);flex:none}
+  #frame{width:1280px;height:720px;border:0;display:block;background:#fff}
+  /* bar */
+  #bar{position:absolute;left:0;right:0;bottom:0;height:var(--barh);background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 18px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+  #bar button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);padding:7px 12px;cursor:pointer}
+  #bar button:hover{border-color:var(--ink)}
+  #bar button.nav{font-size:14px;padding:5px 12px}
+  #bar button:disabled{opacity:.35;cursor:default}
+  #count{min-width:64px;text-align:center;color:var(--ink)}
+  #sec{color:var(--grey)}
+  #progress{position:absolute;left:0;right:0;top:-1px;height:3px;background:transparent}
+  #progress i{display:block;height:3px;background:var(--blue);width:0;transition:width .3s}
+  .sp{flex:1}
+  #mode-btn b{color:var(--blue);font-weight:600}
+  /* notes */
+  #notes{position:absolute;top:0;right:0;bottom:var(--barh);width:360px;background:#fff;border-left:1px solid var(--line);padding:22px 22px 28px;overflow:auto;display:none}
+  body.notes-on #notes{display:block}
+  #notes .h{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin-bottom:12px;display:flex;justify-content:space-between}
+  #notes-body{font-size:15px;line-height:1.55;color:var(--char)}
+  #notes-body p{margin-bottom:10px}
+  #notes-body ul{margin:0 0 10px 18px}
+  #notes-body b{color:var(--ink)}
+  /* mode picker */
+  #picker{position:fixed;inset:0;background:rgba(245,247,250,.97);display:none;align-items:center;justify-content:center;z-index:20}
+  #picker.on{display:flex}
+  .pk{width:min(880px,92vw)}
+  .pk .eb{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grey);display:flex;align-items:center;gap:10px}
+  .pk .eb::before{content:'';width:8px;height:8px;background:var(--blue)}
+  .pk h1{font:600 44px/1.06 var(--sans);letter-spacing:-1.4px;margin:14px 0 10px}
+  .pk h1 span{color:var(--blue)}
+  .pk .lead{font-size:17px;color:var(--grey);margin-bottom:28px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .opt{background:#fff;border:1px solid var(--line);padding:24px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:box-shadow .15s,border-color .15s}
+  .opt:hover,.opt:focus-visible{border-color:var(--ink);box-shadow:8px 8px 0 var(--blue);outline:none}
+  .opt.live:hover,.opt.live:focus-visible{box-shadow:8px 8px 0 var(--pink)}
+  .opt .t{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin-bottom:10px}
+  .opt h2{font:600 24px/1.2 var(--sans);letter-spacing:-.5px;margin-bottom:8px}
+  .opt p{font-size:15px;line-height:1.5;color:var(--char)}
+  .pk .foot{margin-top:22px;font:400 12px var(--mono);color:var(--grey)}
+  .pk .foot a{color:var(--blue);cursor:pointer;text-decoration:underline}
+  kbd{font:500 11px var(--mono);border:1px solid var(--line);padding:1px 5px;background:#fff}
+</style>
+</head>
+<body>
+<div id="stage"><div id="frame-wrap"><iframe id="frame" title="Slide"></iframe></div></div>
+<aside id="notes"><div class="h"><span>Speaker notes</span><span id="notes-n"></span></div><div id="notes-body"></div></aside>
+<div id="bar">
+  <div id="progress"><i></i></div>
+  <button id="mode-btn" title="Change mode">Mode: <b id="mode-name"></b></button>
+  <span id="sec"></span>
+  <span class="sp"></span>
+  <button id="notes-btn" title="Speaker notes (N)">Notes</button>
+  <button class="nav" id="prev" title="Previous (←)">←</button>
+  <span id="count"></span>
+  <button class="nav" id="next" title="Next (→ or space)">→</button>
+</div>
+
+<div id="picker" role="dialog" aria-modal="true" aria-labelledby="pk-h">
+  <div class="pk">
+    <div class="eb">Nightshift On-Call workshop · Brief</div>
+    <h1 id="pk-h">How are you taking this workshop? <span>Pick one.</span></h1>
+    <p class="lead">Your lab is building in the background, about 6 minutes. You can switch modes any time from the bar at the bottom.</p>
+    <div class="opts">
+      <button class="opt live" data-mode="live">
+        <div class="t">In a room · with a presenter</div>
+        <h2>Live workshop</h2>
+        <p>Your presenter walks through the brief on the big screen. You get a one-page map of the shift to keep open.</p>
+      </button>
+      <button class="opt" data-mode="self">
+        <div class="t">On your own · about 8 min</div>
+        <h2>Self-paced</h2>
+        <p>The full brief: what Nightshift is, how an investigation works, how you teach it, and what your shift looks like.</p>
+      </button>
+    </div>
+    <p class="foot">Presenting? <a data-mode="present">Open presenter view</a> (full deck with speaker notes). Keys: <kbd>←</kbd> <kbd>→</kbd> <kbd>N</kbd> notes.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const DECK = [
+    {f:'01-cover.html',     s:'Start'},
+    {f:'02-problem.html',   s:'Why an AI SRE'},
+    {f:'03-what.html',      s:'Elastic Nightshift'},
+    {f:'04-how.html',       s:'Elastic Nightshift'},
+    {f:'05-anatomy.html',   s:'Elastic Nightshift'},
+    {f:'06-teach.html',     s:'Elastic Nightshift'},
+    {f:'07-lab.html',       s:'Your shift'},
+    {f:'08-rules.html',     s:'Your shift'},
+    {f:'09-agenda.html',    s:'Your shift'},
+    {f:'10-guardrails.html',s:'Your shift'},
+    {f:'11-ready.html',     s:'Your shift'}
+  ];
+  const LIVE = [{f:'00-live.html', s:'Live workshop'}];
+  const NAMES = {live:'Live', self:'Self-paced', present:'Presenter'};
+  const KEY = 'ns-intro-mode';
+  const $ = id => document.getElementById(id);
+  const frame = $('frame'), wrap = $('frame-wrap');
+  let mode = null, list = DECK, i = 0;
+
+  function fit(){
+    const st = $('stage').getBoundingClientRect();
+    const s = Math.min((st.width - 32) / 1280, (st.height - 32) / 720);
+    wrap.style.transform = `scale(${Math.max(.2, s)})`;
+  }
+  function setHash(){ history.replaceState(null, '', `?mode=${mode}#${i + 1}`); }
+  function show(n){
+    i = Math.max(0, Math.min(list.length - 1, n));
+    frame.src = 'slides/' + list[i].f;
+    $('count').textContent = `${i + 1} / ${list.length}`;
+    $('sec').textContent = list[i].s;
+    $('prev').disabled = i === 0; $('next').disabled = i === list.length - 1;
+    $('progress').firstElementChild.style.width = ((i + 1) / list.length * 100) + '%';
+    $('notes-n').textContent = `${i + 1} / ${list.length}`;
+    setHash();
+  }
+  frame.addEventListener('load', () => {
+    let html = '<p><i>No notes for this slide.</i></p>';
+    try { const a = frame.contentDocument.querySelector('aside.notes'); if (a) html = a.innerHTML; } catch (e) {}
+    $('notes-body').innerHTML = html;
+    try { frame.contentDocument.addEventListener('keydown', onKey); } catch (e) {}
+  });
+  function setMode(m, keepPos){
+    mode = NAMES[m] ? m : 'self';
+    try { localStorage.setItem(KEY, mode); } catch (e) {}
+    list = mode === 'live' ? LIVE : DECK;
+    $('mode-name').textContent = NAMES[mode];
+    document.body.classList.toggle('notes-on', mode === 'present');
+    $('picker').classList.remove('on');
+    fit(); show(keepPos ? i : 0);
+    frame.focus();
+  }
+  function onKey(e){
+    if ($('picker').classList.contains('on')) return;
+    const k = e.key;
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown'){ e.preventDefault(); show(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp'){ e.preventDefault(); show(i - 1); }
+    else if (k === 'Home'){ show(0); } else if (k === 'End'){ show(list.length - 1); }
+    else if (k === 'n' || k === 'N'){ document.body.classList.toggle('notes-on'); fit(); }
+  }
+  document.addEventListener('keydown', onKey);
+  $('prev').onclick = () => show(i - 1);
+  $('next').onclick = () => show(i + 1);
+  $('notes-btn').onclick = () => { document.body.classList.toggle('notes-on'); fit(); };
+  $('mode-btn').onclick = () => $('picker').classList.add('on');
+  document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  // the live slide links back to self-paced
+  window.addEventListener('message', e => { if (e.data === 'ns-mode-self') setMode('self'); });
+  addEventListener('resize', fit);
+
+  const q = new URLSearchParams(location.search).get('mode');
+  let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+  const start = parseInt(location.hash.slice(1), 10) - 1;
+  if (q && NAMES[q]) { setMode(q); if (start > 0) show(start); }
+  else if (saved && NAMES[saved]) { setMode(saved); }
+  else { list = DECK; $('mode-name').textContent = '(choose)'; fit(); show(0); $('picker').classList.add('on'); }
+})();
+</script>
+</body>
+</html>

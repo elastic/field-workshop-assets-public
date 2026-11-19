@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Live workshop: your shift</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  h1{font-size:42px}
+  .cards{top:196px;grid-template-columns:repeat(6,1fr);gap:14px}
+  .cards .card{min-height:190px;padding:16px 16px 14px}
+  .cards .card h3{font-size:17px}
+  .cards .card p{font-size:14px}
+  .cards .card .out{margin-top:auto;font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--blue);border-top:1px dashed var(--line);padding-top:8px}
+  .rules{position:absolute;left:72px;right:72px;top:432px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;z-index:2}
+  .rules div{font-size:14px;line-height:1.45;color:var(--char);border-top:1px solid var(--ink);padding-top:8px}
+  .rules .tag{display:block;margin-bottom:3px}
+  .go{position:absolute;left:72px;right:72px;top:560px;z-index:2;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--ink);box-shadow:6px 6px 0 var(--pink);background:#fff;padding:12px 16px}
+  .go b{font:600 16px var(--sans)}
+  .go a{font:500 12px var(--mono);color:var(--blue);cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body data-foot="Live workshop · Your shift">
+<div class="z">
+  <div class="eyebrow in1">Live workshop · <b>Your shift</b></div>
+  <h1 class="in2">Your presenter sets the scene. <span class="b">Here is the map of your shift.</span></h1>
+</div>
+<div class="cards">
+  <div class="card in3"><div class="tag">2</div><h3>Meet your teammate</h3><p>See what Nightshift learned about the shop.</p><div class="out">Self-check</div></div>
+  <div class="card hot in3"><div class="tag">3 · Page 1</div><h3>Checkout is failing</h3><p>Investigate, check the evidence, fix it.</p><div class="out">Page closed</div></div>
+  <div class="card hot in4"><div class="tag">4 · Page 2</div><h3>Kafka is back, checkout isn't</h3><p>Fix it, then ask a follow-up.</p><div class="out">Page closed</div></div>
+  <div class="card in4"><div class="tag">5</div><h3>Teach the new hire</h3><p>Add your team's change policy and a runbook.</p><div class="out">Context added</div></div>
+  <div class="card hot in5"><div class="tag">6 · Page 3</div><h3>The cart is broken</h3><p>Investigate again and compare.</p><div class="out">Page closed</div></div>
+  <div class="card in5"><div class="tag">7</div><h3>Shift handoff</h3><p>What your shift cost, and next steps.</p><div class="out">Done</div></div>
+</div>
+<div class="rules in5">
+  <div><span class="tag">Real failures</span>Every page is a real failure in a real app. Nothing is mocked.</div>
+  <div><span class="tag">You decide</span>Nightshift investigates and recommends. You check its evidence and make the fix.</div>
+  <div><span class="tag">Tabs and Check</span>Each challenge opens the tabs you need. Click Check when you finish.</div>
+</div>
+<div class="go in6"><b>Click Check when your presenter says go.</b><a id="self">On your own after all? Switch to the full self-paced brief.</a></div>
+<script src="style/eweb.js"></script>
+<script>document.getElementById('self').onclick = () => parent.postMessage('ns-mode-self', '*');</script>
+<aside class="notes">
+<p>This is the learner view in live mode. The presenter runs the full deck from presenter view on the big screen.</p>
+</aside>
+</body>
+</html>

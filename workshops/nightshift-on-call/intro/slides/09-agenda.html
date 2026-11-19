@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your shift</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  .tl{position:absolute;left:72px;right:72px;top:224px;z-index:2;display:flex;flex-direction:column;gap:8px}
+  .it{display:grid;grid-template-columns:96px 240px 1fr;gap:18px;align-items:center;border:1px solid var(--line);background:#fff;padding:11px 16px}
+  .it .t{font:500 12px var(--mono);color:var(--grey)}
+  .it h3{font:600 17px/1.2 var(--sans);letter-spacing:-.2px;color:var(--ink)}
+  .it p{font-size:14.5px;line-height:1.4;color:var(--char)}
+  .it.page{border-color:var(--ink);box-shadow:5px 5px 0 var(--blue)}
+  .it.teach{border-color:var(--ink);box-shadow:5px 5px 0 var(--pink)}
+  .it .pill{margin-right:8px}
+</style>
+</head>
+<body data-foot="Your shift · Agenda">
+<div class="z">
+  <div class="eyebrow in1">Your shift · <b>Agenda</b></div>
+  <h1 class="in2">Three pages and one teaching session. <span class="b">About 90 minutes.</span></h1>
+</div>
+<div class="tl">
+  <div class="it in3"><span class="t">0–10 min</span><h3>1 · Brief</h3><p>This deck, while your lab builds.</p></div>
+  <div class="it in3"><span class="t">10–18</span><h3>2 · Meet your teammate</h3><p>See what Nightshift learned about the shop in its first minutes.</p></div>
+  <div class="it page in4"><span class="t">18–36</span><h3><span class="pill b">Page 1</span>Checkout is failing</h3><p>Investigate, check the evidence, fix it.</p></div>
+  <div class="it page in4"><span class="t">36–52</span><h3><span class="pill b">Page 2</span>Kafka is back</h3><p>The alert clears. Is the incident over? Ask a follow-up.</p></div>
+  <div class="it teach in5"><span class="t">52–64</span><h3>5 · Teach the new hire</h3><p>Add your team's change policy and a runbook.</p></div>
+  <div class="it page in5"><span class="t">64–78</span><h3><span class="pill b">Page 3</span>The cart is broken</h3><p>Investigate again and compare with page 1.</p></div>
+  <div class="it in6"><span class="t">78–90</span><h3>7 · Shift handoff</h3><p>What your shift cost, next steps, and questions.</p></div>
+</div>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>The shift in seven challenges.</p>
+<ul><li>First you meet your teammate: what Nightshift learned in its first few minutes.</li>
+<li><b>Pages 1 and 2</b> are real incidents. Nightshift investigates, you fix. On page 2, notice that the alert clearing isn't the end of the story.</li>
+<li><b>Challenge 5</b> is the turning point: you teach it your team's policy and a runbook.</li>
+<li><b>Page 3</b> is a similar kind of failure. Compare its answer with page 1's.</li>
+<li>Last, the handoff: what your shift cost in model usage, and where to go next.</li></ul>
+<p>Each page starts when you open it, so you're never out of sync with your own lab. Each one resets the lab first, so skipping ahead is safe.</p>
+</aside>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>How it works</title>
+<link rel="stylesheet" href="style/eweb.css">
+<link rel="stylesheet" href="style/deck.css">
+<style>
+  .flow{position:absolute;left:72px;right:72px;top:212px;display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr 24px 1fr 24px 1fr;align-items:stretch;z-index:2}
+  .node{min-height:236px;border:1px solid var(--line);background:#fff;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px}
+  .node .tag{color:var(--grey)}
+  .node h3{font:600 18px/1.2 var(--sans);letter-spacing:-.3px}
+  .node p{font-size:14px;line-height:1.45;color:var(--char)}
+  .node .row{display:flex;gap:3px;flex-wrap:wrap}
+  .node.ai{border-color:var(--ink);box-shadow:6px 6px 0 var(--blue)}
+  .node.you{border-color:var(--ink);box-shadow:6px 6px 0 var(--pink)}
+  .ar{display:flex;align-items:center;justify-content:center;font:500 18px var(--mono);color:var(--ink)}
+  .loop{position:absolute;left:72px;right:72px;top:492px;z-index:2;font-size:15px;line-height:1.5;color:var(--char);border-top:1px solid var(--ink);padding-top:12px}
+  .loop b{color:var(--ink)}
+</style>
+</head>
+<body data-foot="Elastic Nightshift · How it works">
+<div class="z">
+  <div class="eyebrow in1">Elastic Nightshift · <b>How it works</b></div>
+  <h1 class="in2">From a page to a decision. <span class="b">You own the last step.</span></h1>
+</div>
+<div class="flow">
+  <div class="node in3"><div class="tag">01 · Start</div><h3>Something is wrong</h3><div class="row"><i class="cube r"></i></div><p>An alert, a question you type, or an automation starts an investigation.</p></div>
+  <div class="ar in3">→</div>
+  <div class="node in4"><div class="tag">02 · Context</div><h3>Reads what it knows</h3><div class="row"><i class="cube b"></i><i class="cube b"></i><i class="cube b"></i></div><p>Its Wiki, its memories of past investigations, and your custom context.</p></div>
+  <div class="ar in4">→</div>
+  <div class="node ai in4"><div class="tag">03 · Investigate</div><h3>Tests hypotheses</h3><div class="row"><i class="cube o"></i><i class="cube t"></i><i class="cube y"></i></div><p>Queries logs, metrics and traces. Confirms or dismisses each explanation.</p></div>
+  <div class="ar in5">→</div>
+  <div class="node in5"><div class="tag">04 · Report</div><h3>Likely cause</h3><div class="row"><i class="cube b"></i></div><p>A verdict, the evidence, proposed actions, and what it's still unsure of.</p></div>
+  <div class="ar in5">→</div>
+  <div class="node you in6"><div class="tag">05 · You</div><h3>Decide and act</h3><div class="row"><i class="cube p"></i></div><p>Check the evidence. Apply the fix, decline it, or ask a follow-up.</p></div>
+</div>
+<p class="loop in6"><b>It learns as it goes.</b> After each investigation, Nightshift saves what it found to its Wiki and Memory, so the next investigation starts further ahead.</p>
+<script src="style/eweb.js"></script>
+<aside class="notes">
+<p>One pass through an investigation.</p>
+<ul><li><b>Start:</b> an alert, a question, or an automation. Today you start them from an alert or by describing the page.</li>
+<li><b>Context:</b> before touching data, it reads its Wiki, recalls similar past investigations, and follows your custom context.</li>
+<li><b>Investigate:</b> it queries your telemetry and tests explanations, ranked by confidence.</li>
+<li><b>Report:</b> a likely cause, the evidence, proposed actions, and what it couldn't confirm.</li>
+<li><b>You:</b> decide. It never changes your environment.</li></ul>
+<p>Then it writes back what it learned, which is why the second investigation of a service is faster than the first.</p>
+</aside>
+</body>
+</html>
