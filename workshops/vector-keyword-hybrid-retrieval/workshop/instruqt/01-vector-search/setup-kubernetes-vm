@@ -1,0 +1,138 @@
+#!/bin/bash
+# Lab 1 setup — runs on kubernetes-vm
+# 1. Provisions Elastic Serverless (vector-optimized) via start_serverless.sh
+# 2. Stores credentials as Instruqt agent variables for all challenges
+# 3. Installs Python deps, clones repo, ingests corpus
+# 4. Copies the lab notebooks (4 core + 1 bonus) to /root/notebooks and starts Jupyter on :8888
+#
+# LLM synthesis (Lab 4) uses the Elastic Inference Service — ES_API_KEY authenticates both
+# Elasticsearch queries and LLM calls. No separate Anthropic key required.
+set -euo pipefail
+
+echo "=== Provisioning Elastic Serverless (vector-optimized) ==="
+/opt/workshops/start_serverless.sh \
+  --project-type elasticsearch \
+  --optimized-for vector
+
+# Extract credentials from the provisioning output
+ES_URL=$(jq -r '.["aws-us-east-1"].endpoints.elasticsearch' /tmp/project_results.json)
+ES_APIKEY=$(jq -r '.["aws-us-east-1"].credentials.api_key' /tmp/project_results.json)
+ES_KIBANA=$(jq -r '.["aws-us-east-1"].endpoints.kibana' /tmp/project_results.json)
+
+# Store for all challenges via Instruqt agent variables
+agent variable set ES_ENDPOINT "$ES_URL"
+agent variable set ES_API_KEY "$ES_APIKEY"
+agent variable set ES_KIBANA_URL "$ES_KIBANA"
+
+export ES_ENDPOINT="$ES_URL"
+export ES_API_KEY="$ES_APIKEY"
+export KIBANA_URL="$ES_KIBANA"
+
+echo "ES:     $ES_URL"
+echo "Kibana: $ES_KIBANA"
+echo "Kibana also proxied at http://localhost:30001 (NGINX)"
+
+echo "=== Installing Python dependencies ==="
+# matplotlib powers the Lab 3 retrieval-strategy heatmap (the cell falls back to a
+# text grid if it's missing, but we install it so the graphical version renders).
+pip install 'elasticsearch>=8.17,<9' jupyter requests matplotlib
+python3 -c "import elasticsearch; print('elasticsearch client:', elasticsearch.__version__)"
+
+echo "=== Fetching workshop content ==="
+# Content lives in the PUBLIC repo elastic/field-workshop-assets-public under
+# workshops/vector-keyword-hybrid-retrieval/workshop/ (corpus/, notebooks*/, agent-builder/ ...).
+# Download the repo tarball (no git/auth needed), then copy that folder to /root/workshop.
+# ASSETS_REF is a branch, tag or commit SHA — pin it to a SHA to freeze the content.
+ASSETS_REF="main"
+WORKSHOP_SRC="workshops/vector-keyword-hybrid-retrieval/workshop"
+WORKSHOP_TARBALL="https://codeload.github.com/elastic/field-workshop-assets-public/tar.gz/${ASSETS_REF}"
+rm -rf /tmp/assets-src /root/workshop
+mkdir -p /tmp/assets-src
+workshop_ok=false
+for attempt in 1 2 3 4 5; do
+  if curl -fsSL "$WORKSHOP_TARBALL" | tar -xz -C /tmp/assets-src --strip-components=1 \
+     && [ -d "/tmp/assets-src/${WORKSHOP_SRC}/corpus" ]; then
+    workshop_ok=true; break
+  fi
+  echo "Workshop fetch attempt $attempt/5 failed — retrying in 5s..."; sleep 5
+done
+if [ "$workshop_ok" != "true" ]; then
+  echo "ERROR: could not fetch workshop content from ${WORKSHOP_TARBALL}" >&2
+  exit 1
+fi
+cp -a "/tmp/assets-src/${WORKSHOP_SRC}" /root/workshop
+rm -rf /tmp/assets-src
+
+echo "=== Ingesting corpus ==="
+cd /root/workshop/corpus
+python3 ingest.py 2>&1
+
+echo "=== Provisioning Lab 4 Agent Builder agent + tool ==="
+# Creates the hybrid-search tool and multi-hop agent attendees use in Lab 4 Part 3.
+# Idempotent — safe to re-run. KIBANA_URL is exported above. Non-fatal: if Agent
+# Builder isn't ready yet, attendees can run the notebook's setup cell themselves.
+cd /root/workshop/agent-builder
+KIBANA_URL="$ES_KIBANA" python3 setup_agent.py 2>&1 || \
+  echo "WARNING: Agent Builder setup did not complete — attendees can run the Lab 4 setup cell instead."
+
+echo "=== Setting up notebooks ==="
+mkdir -p /root/notebooks
+# Copy the lab notebooks (4 core + 1 bonus) — Jupyter serves the whole /root/notebooks dir,
+# so all appear in the browser without requiring separate Instruqt pages.
+cp /root/workshop/notebooks/lab1-vector-search.ipynb /root/notebooks/
+cp /root/workshop/notebooks/lab2-where-vector-breaks.ipynb /root/notebooks/
+cp /root/workshop/notebooks/lab3-hybrid-search.ipynb /root/notebooks/
+cp /root/workshop/notebooks/lab4-rag-pipeline.ipynb /root/notebooks/
+# Bonus Lab 5 (reranking). Guarded: the script runs under `set -euo pipefail`, so if this
+# notebook isn't in the cloned repo yet (e.g. sandbox provisioned before the push landed),
+# a bare cp would abort the WHOLE setup and break Labs 1-4. Skip it instead.
+cp /root/workshop/notebooks/lab5-reranking.ipynb /root/notebooks/ 2>/dev/null || \
+  echo "NOTE: lab5-reranking.ipynb not in repo yet — skipping Lab 5 (bonus)."
+
+echo "=== Starting Jupyter server on :8888 ==="
+# Token and password auth disabled — sandbox is network-isolated.
+nohup jupyter notebook \
+  --ip=0.0.0.0 \
+  --port=8888 \
+  --no-browser \
+  --allow-root \
+  --NotebookApp.token='' \
+  --NotebookApp.password='' \
+  --NotebookApp.allow_origin='*' \
+  --NotebookApp.disable_check_xsrf=True \
+  --ServerApp.token='' \
+  --ServerApp.password='' \
+  --ServerApp.allow_origin='*' \
+  --ServerApp.disable_check_xsrf=True \
+  --notebook-dir=/root/notebooks \
+  >> /var/log/jupyter.log 2>&1 &
+
+echo "=== Health check ==="
+# Wait for Jupyter to bind port 8888 (up to 15s)
+for i in $(seq 1 15); do
+  if curl -sf http://localhost:8888/api >/dev/null 2>&1; then
+    echo "Jupyter ready after ${i}s"
+    break
+  fi
+  sleep 1
+done
+if ! curl -sf http://localhost:8888/api >/dev/null 2>&1; then
+  echo "WARNING: Jupyter did not start — check /var/log/jupyter.log"
+  tail -20 /var/log/jupyter.log || true
+fi
+sleep 3
+DOC_COUNT=$(python3 -c "
+from elasticsearch import Elasticsearch
+import os, sys
+es = Elasticsearch(os.environ['ES_ENDPOINT'], api_key=os.environ['ES_API_KEY'])
+print(es.count(index='aiewf-workshop-docs')['count'])
+")
+if [ "$DOC_COUNT" -eq 0 ]; then
+    echo "ERROR: 0 documents in index — ingest failed. Check output above."
+    exit 1
+fi
+echo "Index: $DOC_COUNT documents OK"
+
+echo "=== Setup complete ==="
+echo "Kibana: http://kubernetes-vm:30001"
+echo "Jupyter: http://kubernetes-vm:8888 (no auth)"

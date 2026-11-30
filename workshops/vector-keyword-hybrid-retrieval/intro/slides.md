@@ -139,7 +139,7 @@ One-shot RAG → hand-rolled loop → real agent: the framework is swappable. Re
 | Scope / multi-tenant | Filter inside every FORK branch (and real RBAC/DLS for security) |
 
 ## 18. Take it home  [done]
-- Repo: github.com/jeffvestal/elastic-vectorsearch-workshop — corpus, ingest, notebooks, every query.
+- Repo: github.com/elastic/field-workshop-assets-public → workshops/vector-keyword-hybrid-retrieval/workshop — corpus, ingest, notebooks, every query.
 - Try it on your own data: swap the index, keep the queries.
 - Docs: ES|QL search (MATCH, FORK/FUSE, RERANK, COMPLETION) · Agent Builder.
 - Questions? Find me at the booth.
