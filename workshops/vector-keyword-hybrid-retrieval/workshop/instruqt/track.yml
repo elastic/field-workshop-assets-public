@@ -1,0 +1,55 @@
+slug: aiewf-2026-vector-hybrid-search
+id: 8vmnrtxg8l2a
+title: Vector → Hybrid → Do You Even Need a Model?
+teaser: |
+  Build a production-grade hybrid search pipeline — vector + BM25 + RRF — and prove that retrieval quality, not model quality, determines answer quality in RAG systems.
+description: |
+  In this 2-hour hands-on workshop you'll go from pure vector search to a production hybrid
+  retriever, learning exactly where each approach succeeds and fails.
+
+  The thesis: in RAG, retrieval quality — not the model — determines answer quality.
+
+  - Lab 1 — Vector Search: run semantic queries and see how Elastic generates embeddings
+    (Jina v5, server-side) to match on meaning, not keywords. No client-side embedding code.
+  - Lab 2 — Where Vector Breaks: find the queries that break semantic AND the ones that break
+    BM25 — and read the scores to see why neither is safe alone.
+  - Lab 3 — Hybrid Search: fuse BM25 + semantic with RRF (and linear) into one retriever that
+    wins on every query type that broke the others.
+  - Lab 4 — Why It Matters: wire hybrid retrieval to an LLM and prove that same model + worse
+    retrieval = worse answer. "The model didn't get dumber. The retrieval got worse."
+
+  By the end you can build and tune a production hybrid retriever, explain why each method
+  fails where it does, and show that retrieval — not the model — is where RAG answer quality
+  is won. You leave with a reference GitHub repo: pre-baked corpus, ingest script, all Dev
+  Console snippets, and working Python notebooks for all four labs.
+icon: ""
+tags:
+- search
+- hybrid-search
+- rag
+- retriever
+- elasticsearch
+- semantic-search
+- ai-search
+- aiewf-2026
+- vector-search
+- rrf
+owner: elastic
+developers:
+- jeff.vestal@elastic.co
+show_timer: true
+idle_timeout: 10800
+timelimit: 10800
+sandbox_preset: managed-elastic-serverless
+lab_config:
+  extend_ttl: 10800
+  sidebar_enabled: true
+  feedback_recap_enabled: true
+  feedback_tab_enabled: false
+  loadingMessages: true
+  theme:
+    name: modern-dark
+  override_challenge_layout: false
+  hideStopButton: false
+checksum: "1763759200283724386"
+enhanced_loading: false
